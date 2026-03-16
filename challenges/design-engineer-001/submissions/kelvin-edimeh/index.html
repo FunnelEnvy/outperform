@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signalflow | Pipeline Intelligence for Revenue Teams</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Colors */
+            --primary: #1B2B4B;
+            --accent: #3B82F6;
+            --accent-hover: #2563EB;
+            --warm: #F59E0B;
+            --surface: #F8FAFC;
+            --surface-alt: #FFFFFF;
+            --border: #E2E8F0;
+            --text-primary: #1E293B;
+            --text-secondary: #64748B;
+            
+            /* Spacing (8px grid) */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+            --space-3xl: 96px;
+
+            /* Effects */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            color: var(--text-primary);
+            background: var(--surface);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: var(--space-md); }
+        h2 { font-size: 2rem; margin-bottom: var(--space-sm); }
+        h3 { font-size: 1.5rem; margin-bottom: var(--space-xs); }
+
+        a {
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        /* --- Components --- */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            min-width: 160px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(59, 130, 246, 0.05);
+            transform: translateY(-1px);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .badge span {
+            color: var(--warm);
+            margin-right: 8px;
+        }
+
+        /* --- Layout --- */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        section {
+            padding: var(--space-3xl) 0;
+        }
+
+        /* --- Navigation --- */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(27, 43, 75, 0.95);
+            backdrop-filter: blur(8px);
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-lg);
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links .cta-nav {
+            background: var(--accent);
+            color: white;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* --- Hero --- */
+
+        .hero {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+            text-align: center;
+            padding-top: var(--space-3xl);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto var(--space-2xl);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: var(--space-sm);
+            justify-content: center;
+        }
+
+        .hero-viz {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        .browser-frame {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .browser-header {
+            background: #F1F5F9;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; }
+
+        .browser-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- Logo Bar --- */
+
+        .logo-bar {
+            background: white;
+            padding: var(--space-2xl) 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-bar p {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xl);
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-2xl);
+            align-items: center;
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        .logos svg, .logos span {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* --- Features --- */
+
+        .features-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto var(--space-2xl);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-md);
+            color: var(--accent);
+        }
+
+        /* --- Social Proof --- */
+
+        .social-proof {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .social-proof h2 { color: white; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-2xl);
+            margin: var(--space-2xl) 0 var(--space-3xl);
+        }
+
+        .stat-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .testimonial {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial blockquote {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--space-lg);
+            font-style: italic;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+
+        .author-text strong { display: block; color: white; }
+        .author-text span { font-size: 0.875rem; color: rgba(255, 255, 255, 0.6); }
+
+        /* --- Timeline --- */
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-2xl);
+            position: relative;
+        }
+
+        .timeline-step {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .timeline-content p {
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* --- Footer --- */
+
+        footer {
+            background: #0F172A;
+            color: rgba(255, 255, 255, 0.5);
+            padding: var(--space-2xl) 0;
+        }
+
+        footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xl);
+        }
+
+        .footer-logo { font-size: 24px; color: white; font-weight: 700; }
+
+        .footer-links {
+            display: flex;
+            gap: var(--space-lg);
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        .footer-links a:hover { color: white; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.25rem; }
+            .nav-links { display: none; }
+            .hero-actions { flex-direction: column; }
+            .btn { width: 100%; }
+            .stats { grid-template-columns: 1fr; gap: var(--space-xl); }
+            .timeline-item { flex-direction: column; gap: var(--space-md); text-align: center; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo">signalflow</div>
+            <div class="nav-links">
+                <a href="#">Product</a>
+                <a href="#">Solutions</a>
+                <a href="#">Pricing</a>
+                <a href="#">Resources</a>
+                <a href="#" class="cta-nav">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="badge"><span>★</span> Now Integrated with Salesforce & HubSpot</div>
+                <h1>Know Which Deals Will Close <br>Before Your Reps Do</h1>
+                <p>Connect your CRM and product data to surface pipeline intelligence <br>that actually helps you hit your revenue targets.</p>
+                <div class="hero-actions">
+                    <a href="#" class="btn btn-primary">Start Free Trial</a>
+                    <a href="#" class="btn btn-secondary">Watch Demo</a>
+                </div>
+            </div>
+            <div class="hero-viz">
+                <div class="browser-frame">
+                    <div class="browser-header">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div style="flex-grow: 1;"></div>
+                    </div>
+                    <img src="assets/dashboard.png" alt="Signalflow Dashboard Visualization">
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof Bar -->
+        <div class="logo-bar">
+            <div class="container">
+                <p>Trusted by 200+ High-Growth Revenue Teams</p>
+                <div class="logos">
+                    <span>ACME CORP</span>
+                    <span>NORTHWIND</span>
+                    <span>CONTOSO</span>
+                    <span>FABRIKAM</span>
+                    <span>WIDGETCO</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="features-header">
+                    <h2>Everything You Need to Hit Your Number</h2>
+                    <p>Stop guessing and start knowing with the platform that connects the dots across your entire revenue engine.</p>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                        </div>
+                        <h3>Pipeline Scoring</h3>
+                        <p>ML-powered deal scoring that learns from your historical patterns. Identify winnable deals vs. wishful thinking.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </div>
+                        <h3>Signal Detection</h3>
+                        <p>Automatically surface buying signals from product usage and engagement. Know when to lean in.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                        </div>
+                        <h3>Data Unification</h3>
+                        <p>Connect CRM, product analytics, and conversation intelligence in one place. No more spreadsheet gymnastics.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M3 12a9 9 0 0 1 15-6.7L12 12Z"/></svg>
+                        </div>
+                        <h3>Revenue Forecasting</h3>
+                        <p>Bottom-up forecasting based on actual engagement data, not rep gut feel. Accurate numbers for the board.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M16 4h4v4"/><path d="M16 20h4v-4"/><path d="M4 20h4v-4"/><path d="M4 4h4v4"/><path d="m20 4-6 6"/><path d="M4 4l6 6"/><path d="M4 20l6-6"/><path d="m20 20-6-6"/></svg>
+                        </div>
+                        <h3>Rep Coaching</h3>
+                        <p>AI-driven deal recommendations. Help your reps prioritize the right actions to cross the finish line.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </div>
+                        <h3>Proactive Alerts</h3>
+                        <p>Real-time Slack notifications when deals show risk or intent spikes. Never be blindsided again.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof Section -->
+        <section class="social-proof">
+            <div class="container">
+                <h2>The Intelligence Advantage</h2>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-value">34%</span>
+                        <span class="stat-label">Increase in Win Rate</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">2.3x</span>
+                        <span class="stat-label">Faster Deal Velocity</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">91%</span>
+                        <span class="stat-label">Forecast Accuracy</span>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <blockquote>"We went from guessing to actually knowing. Our forecast accuracy went from 60% to 91% in one quarter. The board finally trusts our numbers."</blockquote>
+                    <div class="author">
+                        <div class="author-text">
+                            <strong>Sarah Chen</strong>
+                            <span>VP Revenue Operations @ Northwind</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <div class="container">
+                <div class="features-header">
+                    <h2>Up and Running in 15 Minutes</h2>
+                    <p>Integration is seamless. Intelligence is immediate.</p>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-step">1</div>
+                        <div class="timeline-content">
+                            <h3>Connect Your Stack</h3>
+                            <p>One-click integrations with Salesforce, HubSpot, Marketo, and 40+ other enterprise tools.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-step">2</div>
+                        <div class="timeline-content">
+                            <h3>Intelligence Engine Activation</h3>
+                            <p>Our models analyze historical deals and buying patterns to build your custom scoring model.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-step">3</div>
+                        <div class="timeline-content">
+                            <h3>Drive Consistent Revenue</h3>
+                            <p>Daily deal intelligence delivered where your team works: Slack, CRM, or email.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="final-cta" style="background: rgba(59, 130, 246, 0.05);">
+            <div class="container">
+                <div class="features-header">
+                    <h2>Stop Losing Deals You Should Have Won</h2>
+                    <p>Join 200+ revenue teams using Signalflow to hit their target every single month.</p>
+                    <div class="hero-actions" style="margin-top: var(--space-lg);">
+                        <a href="#" class="btn btn-primary">Start Free Trial</a>
+                        <a href="#" class="btn btn-secondary">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">signalflow</div>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Security</a>
+                <a href="#">Status</a>
+            </div>
+            <p>© 2026 Signalflow, Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
