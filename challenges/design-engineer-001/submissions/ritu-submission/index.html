@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signalflow — Pipeline Intelligence for Revenue Teams</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ====================================================================
+         NAVIGATION
+         ==================================================================== -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="nav__inner">
+            <a href="#" class="nav__logo" aria-label="Signalflow home">signalflow</a>
+            <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav__links">
+                <a href="#features" class="nav__link">Product</a>
+                <a href="#proof" class="nav__link">Customers</a>
+                <a href="#process" class="nav__link">How It Works</a>
+                <a href="#" class="nav__link">Docs</a>
+                <a href="#cta" class="nav__cta--mobile btn btn-dark">Start Free Trial</a>
+            </div>
+            <a href="#cta" class="nav__cta">Start Free Trial</a>
+        </div>
+    </nav>
+
+    <!-- ====================================================================
+         HERO
+         ==================================================================== -->
+    <section class="hero">
+        <div class="hero__inner">
+            <div class="hero__content">
+                <div class="hero__badge hero-reveal hero-reveal-delay-1">New: Salesforce + HubSpot integration</div>
+                <h1 class="hero__title"><span class="hero__title-line1 hero-reveal hero-reveal-delay-2">Know which deals will close 🤝</span><br><span class="hero__title-line2 hero-reveal hero-reveal-delay-3">before your reps do</span></h1>
+                <p class="hero__subtitle hero-reveal hero-reveal-delay-4">Signalflow connects your CRM, marketing automation, and product usage data to surface pipeline intelligence that actually helps you hit your number.</p>
+                <div class="hero__actions hero-reveal hero-reveal-delay-5">
+                    <a href="#cta" class="btn btn-dark">Start Free Trial</a>
+                    <a href="#" class="btn-ghost">Watch Demo</a>
+                </div>
+            </div>
+            <img
+                src="assets/hero-image.webp"
+                alt="Signalflow pipeline intelligence dashboard showing deal predictions and revenue insights"
+                style="display: block; max-width: 1120px; width: 100%; height: auto; border-radius: 20px 20px 0 0;"
+                id="hero-img"
+                class="hero-reveal-image"
+            >
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         LOGO BAR
+         ==================================================================== -->
+    <section class="logos reveal">
+        <div class="logos__inner">
+            <p class="logos__label">Trusted by 200+ teams</p>
+            <div class="logos__grid">
+                <span class="logos__item reveal reveal-delay-1">Acme Corp</span>
+                <span class="logos__item reveal reveal-delay-2">Northwind</span>
+                <span class="logos__item reveal reveal-delay-3">Contoso</span>
+                <span class="logos__item reveal reveal-delay-4">Fabrikam</span>
+                <span class="logos__item reveal reveal-delay-5">WidgetCo</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         FEATURES — Alternating Showcase
+         ==================================================================== -->
+    <section class="features" id="features">
+        <div class="features__inner">
+            <div class="section-header">
+                <span class="section-header__overline reveal">Platform</span>
+                <h2 class="section-header__title reveal reveal-delay-1">Everything you need<br>to hit your number</h2>
+                <p class="section-header__desc reveal reveal-delay-2">One platform that connects the dots across your entire revenue engine.</p>
+            </div>
+
+            <!-- Feature 1: Pipeline Scoring — text left, visual right -->
+            <div class="feature-showcase">
+                <div class="feature-showcase__content">
+                    <div class="feature-showcase__icon reveal">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 3v6h-6"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <h3 class="feature-showcase__title reveal reveal-delay-1">Pipeline Scoring</h3>
+                    <p class="feature-showcase__desc reveal reveal-delay-2">ML-powered deal scoring that learns from your historical close patterns. Know which deals are real and which are wishful thinking — before it's too late.</p>
+                </div>
+                <div class="feature-showcase__visual reveal reveal-delay-3">
+                    <div class="visual-scoring">
+                        <div class="visual-scoring__row">
+                            <span class="visual-scoring__label">Acme Deal</span>
+                            <div class="visual-scoring__bar-track"><div class="visual-scoring__bar-fill" style="--bar-width: 92%"></div></div>
+                            <span class="visual-scoring__score">92</span>
+                        </div>
+                        <div class="visual-scoring__row">
+                            <span class="visual-scoring__label">Northwind</span>
+                            <div class="visual-scoring__bar-track"><div class="visual-scoring__bar-fill" style="--bar-width: 78%"></div></div>
+                            <span class="visual-scoring__score">78</span>
+                        </div>
+                        <div class="visual-scoring__row">
+                            <span class="visual-scoring__label">Contoso Q4</span>
+                            <div class="visual-scoring__bar-track"><div class="visual-scoring__bar-fill" style="--bar-width: 64%"></div></div>
+                            <span class="visual-scoring__score">64</span>
+                        </div>
+                        <div class="visual-scoring__row">
+                            <span class="visual-scoring__label">Widget Pro</span>
+                            <div class="visual-scoring__bar-track"><div class="visual-scoring__bar-fill" style="--bar-width: 41%"></div></div>
+                            <span class="visual-scoring__score">41</span>
+                        </div>
+                        <div class="visual-scoring__row">
+                            <span class="visual-scoring__label">Fabrikam</span>
+                            <div class="visual-scoring__bar-track"><div class="visual-scoring__bar-fill" style="--bar-width: 23%"></div></div>
+                            <span class="visual-scoring__score">23</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 2: Signal Detection — visual left, text right -->
+            <div class="feature-showcase feature-showcase--reverse">
+                <div class="feature-showcase__content">
+                    <div class="feature-showcase__icon reveal">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <h3 class="feature-showcase__title reveal reveal-delay-1">Signal Detection</h3>
+                    <p class="feature-showcase__desc reveal reveal-delay-2">Automatically surface buying signals from product usage, email engagement, and content consumption. Every interaction tells a story — Signalflow reads them all.</p>
+                </div>
+                <div class="feature-showcase__visual reveal reveal-delay-3">
+                    <div class="visual-signals-feed">
+                        <div class="signal-feed__header">
+                            <span class="signal-feed__title">Signal Feed</span>
+                            <span class="signal-feed__live"><span class="signal-feed__live-dot"></span>Live</span>
+                        </div>
+                        <div class="signal-feed__list">
+                            <div class="signal-feed__item">
+                                <div class="signal-feed__indicator signal-feed__indicator--hot"></div>
+                                <div class="signal-feed__detail">
+                                    <div class="signal-feed__action">Contract page viewed 3x</div>
+                                    <div class="signal-feed__meta">Acme Corp &middot; Sarah K.</div>
+                                </div>
+                                <div class="signal-feed__strength">
+                                    <div class="signal-feed__bar signal-feed__bar--hot" style="height: 6px;"></div>
+                                    <div class="signal-feed__bar signal-feed__bar--hot" style="height: 10px;"></div>
+                                    <div class="signal-feed__bar signal-feed__bar--hot" style="height: 14px;"></div>
+                                    <div class="signal-feed__bar signal-feed__bar--hot" style="height: 16px;"></div>
+                                </div>
+                                <span class="signal-feed__time">2m</span>
+                            </div>
+                            <div class="signal-feed__item">
+                                <div class="signal-feed__indicator signal-feed__indicator--hot"></div>
+                                <div class="signal-feed__detail">
+                                    <div class="signal-feed__action">Pricing email opened</div>
+                                    <div class="signal-feed__meta">Northwind &middot; J. Martinez</div>
+                                </div>
+                                <div class="signal-feed__strength">
+                                    <div class="signal-feed__bar signal-feed__bar--active" style="height: 6px;"></div>
+                                    <div class="signal-feed__bar signal-feed__bar--active" style="height: 10px;"></div>
+                                    <div class="signal-feed__bar signal-feed__bar--active" style="height: 14px;"></div>
+                                    <div class="signal-feed__bar" style="height: 16px;"></div>
+                                </div>
+                                <span class="signal-feed__time">5m</span>
+                            </div>
+                            <div class="signal-feed__item">
+                                <div class="signal-feed__indicator signal-feed__indicator--warm"></div>
+                                <div class="signal-feed__detail">
+                                    <div class="signal-feed__action">Feature &ldquo;Analytics&rdquo; used 12x today</div>
+                                    <div class="signal-feed__meta">Contoso &middot; Product usage</div>
+                                </div>
+                                <div class="signal-feed__strength">
+                                    <div class="signal-feed__bar signal-feed__bar--active" style="height: 6px;"></div>
+                                    <div class="signal-feed__bar signal-feed__bar--active" style="height: 10px;"></div>
+                                    <div class="signal-feed__bar" style="height: 14px;"></div>
+                                    <div class="signal-feed__bar" style="height: 16px;"></div>
+                                </div>
+                                <span class="signal-feed__time">18m</span>
+                            </div>
+                            <div class="signal-feed__item">
+                                <div class="signal-feed__indicator signal-feed__indicator--warm"></div>
+                                <div class="signal-feed__detail">
+                                    <div class="signal-feed__action">Case study downloaded</div>
+                                    <div class="signal-feed__meta">Widget Pro &middot; A. Thompson</div>
+                                </div>
+                                <div class="signal-feed__strength">
+                                    <div class="signal-feed__bar signal-feed__bar--active" style="height: 6px;"></div>
+                                    <div class="signal-feed__bar signal-feed__bar--active" style="height: 10px;"></div>
+                                    <div class="signal-feed__bar" style="height: 14px;"></div>
+                                    <div class="signal-feed__bar" style="height: 16px;"></div>
+                                </div>
+                                <span class="signal-feed__time">34m</span>
+                            </div>
+                            <div class="signal-feed__item signal-feed__item--faded">
+                                <div class="signal-feed__indicator signal-feed__indicator--neutral"></div>
+                                <div class="signal-feed__detail">
+                                    <div class="signal-feed__action">Blog post viewed</div>
+                                    <div class="signal-feed__meta">Fabrikam &middot; Content</div>
+                                </div>
+                                <div class="signal-feed__strength">
+                                    <div class="signal-feed__bar signal-feed__bar--active" style="height: 6px;"></div>
+                                    <div class="signal-feed__bar" style="height: 10px;"></div>
+                                    <div class="signal-feed__bar" style="height: 14px;"></div>
+                                    <div class="signal-feed__bar" style="height: 16px;"></div>
+                                </div>
+                                <span class="signal-feed__time">1h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 3: Data Unification — centered layout -->
+            <div class="feature-showcase feature-showcase--centered">
+                <div class="feature-showcase__content">
+                    <div class="feature-showcase__icon reveal">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+                    </div>
+                    <h3 class="feature-showcase__title reveal reveal-delay-1">Data Unification</h3>
+                    <p class="feature-showcase__desc reveal reveal-delay-2">Connect your CRM, MAP, product analytics, and conversation intelligence in one unified view. No more switching tabs or reconciling spreadsheets.</p>
+                </div>
+                <div class="feature-showcase__visual reveal reveal-delay-3" style="overflow: hidden; box-sizing: border-box;">
+                    <div class="visual-unification">
+                            <!-- Row 1: Salesforce -->
+                            <div class="unify-source">
+                                <div class="unify-source__icon">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                                </div>
+                                <span class="unify-source__label">Salesforce</span>
+                                <span class="unify-source__type">CRM</span>
+                            </div>
+                            <div class="unify-connector-line"><div class="unify-connector-line__track"></div><div class="unify-connector-line__dot"></div></div>
+                            <!-- Row 2: HubSpot -->
+                            <div class="unify-source">
+                                <div class="unify-source__icon">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+                                </div>
+                                <span class="unify-source__label">HubSpot</span>
+                                <span class="unify-source__type">MAP</span>
+                            </div>
+                            <div class="unify-connector-line"><div class="unify-connector-line__track"></div><div class="unify-connector-line__dot"></div></div>
+                            <!-- Row 3: Amplitude -->
+                            <div class="unify-source">
+                                <div class="unify-source__icon">
+                                    <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                                </div>
+                                <span class="unify-source__label">Amplitude</span>
+                                <span class="unify-source__type">Product</span>
+                            </div>
+                            <div class="unify-connector-line"><div class="unify-connector-line__track"></div><div class="unify-connector-line__dot"></div></div>
+                            <!-- Row 4: Gong -->
+                            <div class="unify-source">
+                                <div class="unify-source__icon">
+                                    <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                                </div>
+                                <span class="unify-source__label">Gong</span>
+                                <span class="unify-source__type">Calls</span>
+                            </div>
+                            <div class="unify-connector-line"><div class="unify-connector-line__track"></div><div class="unify-connector-line__dot"></div></div>
+                            <!-- Row 5: Marketo -->
+                            <div class="unify-source">
+                                <div class="unify-source__icon">
+                                    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                </div>
+                                <span class="unify-source__label">Marketo</span>
+                                <span class="unify-source__type">Email</span>
+                            </div>
+                            <div class="unify-connector-line"><div class="unify-connector-line__track"></div><div class="unify-connector-line__dot"></div></div>
+                        <div class="unify-hub">
+                            <div class="unify-hub__node">
+                                <svg class="unify-hub__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+                                <span class="unify-hub__label">Signalflow</span>
+                            </div>
+                            <div class="unify-hub__stats">
+                                <div class="unify-hub__stat-row">
+                                    <div class="unify-hub__stat-dot"></div>
+                                    <span class="unify-hub__stat-text">5 sources connected</span>
+                                </div>
+                                <div class="unify-hub__stat-row">
+                                    <div class="unify-hub__stat-dot" style="background: #999;"></div>
+                                    <span class="unify-hub__stat-text">Syncing in real-time</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary features: 3-column cards -->
+            <div class="features-secondary">
+                <div class="features-secondary__grid">
+                    <article class="feature-card reveal">
+                        <div class="feature-card__icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <h3 class="feature-card__title">Revenue Forecasting</h3>
+                        <p class="feature-card__desc">Bottom-up forecasting that uses actual engagement data instead of rep gut feel. Numbers your board can trust.</p>
+                    </article>
+                    <article class="feature-card reveal reveal-delay-1">
+                        <div class="feature-card__icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-3-3.87"/><path d="M9 21v-2a4 4 0 0 1 3-3.87"/><circle cx="12" cy="7" r="4"/><path d="M21 15l-3-3 3-3"/></svg>
+                        </div>
+                        <h3 class="feature-card__title">Rep Coaching</h3>
+                        <p class="feature-card__desc">AI-generated deal recommendations for every rep, every day. What to prioritize, what to let go.</p>
+                    </article>
+                    <article class="feature-card reveal reveal-delay-2">
+                        <div class="feature-card__icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </div>
+                        <h3 class="feature-card__title">Alert System</h3>
+                        <p class="feature-card__desc">Real-time Slack and email alerts when deals show risk signals or buying intent spikes.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         SOCIAL PROOF
+         ==================================================================== -->
+    <section class="proof" id="proof">
+        <div class="proof__inner">
+            <div class="section-header" style="margin-bottom: 80px;">
+                <span class="section-header__overline reveal">Results</span>
+                <h2 class="section-header__title reveal reveal-delay-1">The numbers speak<br>for themselves</h2>
+            </div>
+
+            <div class="proof__stats reveal reveal-delay-2">
+                <div class="stat-item">
+                    <div class="stat-item__number" data-count="34" data-suffix="%">0%</div>
+                    <div class="stat-item__label">Increase in win rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-item__number" data-count="2.3" data-suffix="x" data-decimal="true">0x</div>
+                    <div class="stat-item__label">Faster deal velocity</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-item__number" data-count="91" data-suffix="%">0%</div>
+                    <div class="stat-item__label">Forecast accuracy</div>
+                </div>
+            </div>
+
+            <div class="proof__testimonial reveal reveal-delay-3">
+                <span class="proof__quote-mark">&ldquo;</span>
+                <p class="proof__quote">We went from guessing which deals would close to actually knowing. Our forecast accuracy went from 60% to 91% in one quarter. The board finally trusts our numbers.</p>
+                <p class="proof__author">
+                    <span class="proof__author-divider"></span>
+                    <strong>Sarah Chen</strong>, VP Revenue Operations at Northwind SaaS
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         HOW IT WORKS
+         ==================================================================== -->
+    <section class="process" id="process">
+        <div class="process__inner">
+            <div class="section-header">
+                <span class="section-header__overline reveal">Getting Started</span>
+                <h2 class="section-header__title reveal reveal-delay-1">Up and running<br>in 15 minutes</h2>
+            </div>
+
+            <div class="process__steps">
+                <article class="step-card reveal">
+                    <span class="step-card__watermark">01</span>
+                    <div class="step-card__icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3 class="step-card__title">Connect your stack</h3>
+                    <p class="step-card__desc">One-click integrations with Salesforce, HubSpot, Marketo, Pendo, Amplitude, Gong, and 40+ other tools. No engineering required.</p>
+                </article>
+
+                <article class="step-card reveal reveal-delay-1">
+                    <span class="step-card__watermark">02</span>
+                    <div class="step-card__icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M22 2l-4 4"/><path d="M18 2h4v4"/></svg>
+                    </div>
+                    <h3 class="step-card__title">Let Signalflow learn</h3>
+                    <p class="step-card__desc">Our models analyze your historical deals, engagement patterns, and product usage data to build a custom scoring model for your business.</p>
+                </article>
+
+                <article class="step-card reveal reveal-delay-2">
+                    <span class="step-card__watermark">03</span>
+                    <div class="step-card__icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                    </div>
+                    <h3 class="step-card__title">Start closing smarter</h3>
+                    <p class="step-card__desc">Get daily deal intelligence delivered to Slack, email, or directly in your CRM. Your reps know exactly where to focus every morning.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         FINAL CTA
+         ==================================================================== -->
+    <section class="cta-section" id="cta">
+        <div class="cta-section__inner">
+            <h2 class="cta-section__title reveal">Stop losing deals<br>you should have won</h2>
+            <p class="cta-section__desc reveal reveal-delay-1">Join 200+ revenue teams that use Signalflow to hit their number every quarter.</p>
+            <div class="cta-section__actions reveal reveal-delay-2">
+                <a href="#" class="btn btn-dark">Start Free Trial</a>
+                <a href="#" class="btn-ghost">Talk to Sales</a>
+            </div>
+            <p class="cta-section__note reveal reveal-delay-3">Free 14-day trial &middot; No credit card required &middot; Setup in 15 min</p>
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         FOOTER
+         ==================================================================== -->
+    <footer class="footer reveal">
+        <div class="footer__inner">
+            <div class="footer__left">
+                <span class="footer__logo">signalflow</span>
+                <span class="footer__copy">&copy; 2026 Signalflow, Inc. All rights reserved.</span>
+            </div>
+            <div class="footer__links">
+                <a href="#" class="footer__link">Privacy</a>
+                <a href="#" class="footer__link">Terms</a>
+                <a href="#" class="footer__link">Security</a>
+                <a href="#" class="footer__link">Status</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+</body>
+</html>
