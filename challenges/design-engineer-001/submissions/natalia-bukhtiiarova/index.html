@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signalflow | Pipeline Intelligence Platform</title>
+    <meta name="description" content="Signalflow connects your CRM, marketing automation, and product usage data to surface pipeline intelligence that helps you hit your number.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Signalflow",
+        "applicationCategory": "BusinessApplication",
+        "description": "Pipeline intelligence platform for B2B revenue teams. Connect CRM, marketing automation, and product usage data to surface which deals will close.",
+        "url": "https://signalflow.io",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Free Trial"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "reviewCount": "200",
+            "bestRating": "5"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Signalflow, Inc."
+        }
+    }
+    </script>
+    <style>
+        /* ============================================
+           DESIGN TOKENS — from BRAND_GUIDE.md
+           ============================================ */
+        :root {
+            /* Colors */
+            --primary: #1B2B4B;
+            --accent: #3B82F6;
+            --accent-hover: #2563EB;
+            --warm: #F59E0B;
+            --surface: #F8FAFC;
+            --surface-alt: #FFFFFF;
+            --border: #E2E8F0;
+            --text-primary: #1E293B;
+            --text-secondary: #64748B;
+            --white: #FFFFFF;
+
+            /* Spacing — 8px base */
+            --xs: 8px;
+            --sm: 16px;
+            --md: 24px;
+            --lg: 32px;
+            --xl: 48px;
+            --2xl: 64px;
+            --3xl: 96px;
+
+            /* Typography */
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --fw-regular: 400;
+            --fw-semibold: 600;
+            --fw-bold: 700;
+            --text-h1: 3rem;
+            --text-h2: 2rem;
+            --text-h3: 1.5rem;
+            --text-body: 1rem;
+            --text-small: 0.875rem;
+            --text-cta: 1rem;
+            --lh-heading: 1.2;
+            --lh-body: 1.5;
+
+            /* Radii */
+            --radius-btn: 8px;
+            --radius-card: 12px;
+            --radius-badge: 100px;
+
+            /* Shadows */
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-card-hover: 0 12px 24px -8px rgba(0,0,0,0.12), 0 4px 8px -4px rgba(0,0,0,0.08);
+            --shadow-btn-primary: 0 4px 6px -1px rgba(59,130,246,0.2), 0 2px 4px -1px rgba(59,130,246,0.1);
+
+            /* Layout */
+            --max-w: 1600px;
+        }
+
+        /* ============================================
+           RESET
+           ============================================ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font);
+            color: var(--text-primary);
+            background-color: var(--surface-alt);
+            line-height: var(--lh-body);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        img { display: block; max-width: 100%; }
+        svg { max-width: 100%; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3 { line-height: var(--lh-heading); color: var(--text-primary); margin-bottom: var(--md); }
+        h1 { font-size: var(--text-h1); font-weight: var(--fw-bold); letter-spacing: -0.035em; }
+        h2 { font-size: var(--text-h2); font-weight: var(--fw-semibold); letter-spacing: -0.02em; }
+        h3 { font-size: var(--text-h3); font-weight: var(--fw-semibold); margin-bottom: var(--xs); letter-spacing: -0.01em; }
+        p { font-size: var(--text-body); font-weight: var(--fw-regular); margin-bottom: var(--sm); color: var(--text-secondary); }
+
+        /* ============================================
+           LAYOUT
+           ============================================ */
+        .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 var(--xl); }
+        .section { padding: var(--3xl) 0; }
+        .text-center { text-align: center; }
+        .max-w-prose { max-width: 65ch; margin-inline: auto; }
+
+        /* ============================================
+           ACCESSIBILITY
+           ============================================ */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: var(--sm);
+            z-index: 100;
+            padding: var(--xs) var(--sm);
+            background: var(--accent);
+            color: var(--white);
+            border-radius: var(--radius-btn);
+            font-weight: var(--fw-semibold);
+            font-size: var(--text-small);
+        }
+        .skip-link:focus { top: var(--sm); }
+
+        .btn:focus-visible, a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px;
+            padding: 0; margin: -1px; overflow: hidden;
+            clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+        }
+
+        /* ============================================
+           COMPONENT: Logo
+           ============================================ */
+        .logo {
+            font-family: var(--font);
+            font-weight: var(--fw-bold);
+            font-size: var(--text-h3);
+            color: var(--text-primary);
+            text-transform: lowercase;
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: var(--xs);
+        }
+        .logo-icon { color: var(--accent); width: 28px; height: 28px; }
+
+        /* ============================================
+           COMPONENT: Buttons — Brand Guide spec
+           ============================================ */
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font);
+            font-size: var(--text-cta);
+            font-weight: var(--fw-semibold);
+            border-radius: var(--radius-btn);
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: background-color 0.2s ease-out, transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+            text-align: center;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-btn-primary);
+        }
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+        .btn-secondary:hover {
+            background-color: rgba(59,130,246,0.05);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-secondary-white {
+            background-color: transparent;
+            color: var(--white);
+            border: 1px solid var(--white);
+        }
+        .btn-secondary-white:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Custom btn sizing overrides removed to match Figma */
+
+        /* ============================================
+           COMPONENT: Card — Brand Guide spec
+           ============================================ */
+        .card {
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: var(--md);
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, border-color 0.3s ease-out;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: rgba(59,130,246,0.3);
+        }
+        .card p { color: var(--text-secondary); margin-bottom: 0; }
+
+        /* ============================================
+           COMPONENT: Badge — amber for non-CTA
+           ============================================ */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--xs);
+            background-color: rgba(245,158,11,0.15);
+            border: 1px solid rgba(245,158,11,0.5);
+            color: var(--warm);
+            font-size: var(--text-small);
+            font-weight: var(--fw-semibold);
+            padding: 4px 12px 4px var(--xs);
+            border-radius: var(--radius-badge);
+            margin-bottom: var(--sm);
+            align-self: flex-start;
+        }
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--warm);
+            flex-shrink: 0;
+        }
+
+        /* ============================================
+           NAVIGATION — white header per Figma
+           ============================================ */
+        .navbar {
+            position: sticky; top: 0; left: 0; right: 0;
+            background-color: var(--surface-alt);
+            z-index: 50;
+            transition: box-shadow 0.3s ease;
+        }
+        .navbar.scrolled {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .navbar .container { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .nav-links { display: flex; gap: var(--lg); align-items: center; flex: 1; justify-content: center; }
+        .nav-link {
+            color: var(--text-secondary);
+            font-size: var(--text-small);
+            font-weight: var(--fw-semibold);
+            transition: color 0.2s;
+            padding: 0 var(--xs);
+        }
+        .nav-link:hover { color: var(--accent); }
+        .nav-actions { display: flex; gap: var(--sm); align-items: center; }
+        .nav-mobile-cta { display: none; }
+
+        /* Hamburger */
+        .nav-toggle {
+            display: none;
+            background: none; border: none; cursor: pointer;
+            padding: var(--xs);
+            flex-direction: column; gap: 5px;
+        }
+        .hamburger-line {
+            display: block; width: 24px; height: 2px;
+            background: var(--text-primary);
+            transition: transform 0.3s, opacity 0.3s;
+            border-radius: 1px;
+        }
+        .nav-toggle[aria-expanded="true"] .hamburger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-toggle[aria-expanded="true"] .hamburger-line:nth-child(2) { opacity: 0; }
+        .nav-toggle[aria-expanded="true"] .hamburger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* ============================================
+           HERO — white bg, split layout per Figma
+           ============================================ */
+        .hero {
+            background-color: var(--surface-alt);
+            padding: var(--2xl) 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content {
+            position: relative; z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--2xl);
+            align-items: center;
+        }
+        .hero-text { text-align: left; }
+        .hero h1 { color: var(--text-primary); margin-bottom: var(--sm); }
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.125rem; line-height: 1.5;
+            margin-bottom: var(--lg); max-width: 50ch;
+        }
+        .hero-actions { display: flex; gap: var(--sm); }
+
+        /* Mock Dashboard */
+        .hero-visual { position: relative; z-index: 10; }
+        .dashboard-mock {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: 0 16px 32px rgba(226,232,240,0.45);
+            display: flex;
+            height: 480px;
+            color: var(--text-primary);
+        }
+        .mock-sidebar {
+            width: 220px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: var(--md) var(--sm);
+            display: flex;
+            flex-direction: column;
+            gap: var(--md);
+        }
+        .mock-nav-item {
+            display: flex; align-items: center; gap: var(--xs);
+            padding: 8px 12px;
+            border-radius: var(--radius-btn);
+            color: var(--text-secondary);
+            font-size: var(--text-small);
+            font-weight: var(--fw-semibold);
+        }
+        .mock-nav-item.active { background: rgba(59,130,246,0.1); color: var(--accent); }
+        .mock-nav-icon { width: 16px; height: 16px; border-radius: 4px; background: currentColor; opacity: 0.5; flex-shrink: 0; }
+        .mock-nav-item.active .mock-nav-icon { opacity: 1; }
+
+        .mock-main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background: var(--surface-alt);
+        }
+        .mock-header {
+            display: flex; align-items: center;
+            padding: var(--sm) var(--md);
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-alt);
+        }
+        .mock-title { font-weight: var(--fw-bold); color: var(--primary); font-size: 1.125rem; }
+        .mock-dots { display: flex; gap: 6px; }
+        .mock-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.1); }
+        .mock-dot--red { background: #EF4444; }
+        .mock-dot--yellow { background: var(--warm); }
+        .mock-dot--green { background: #22C55E; }
+
+        .mock-body { padding: var(--md); overflow: hidden; display: flex; flex-direction: column; gap: var(--md); }
+        .mock-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sm); }
+        .mock-stat {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-btn); padding: var(--sm);
+            display: flex; flex-direction: column; gap: 4px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .mock-stat-value { font-size: var(--text-h3); font-weight: var(--fw-bold); color: var(--primary); }
+        .mock-stat-value--green { color: #22C55E; }
+        .mock-stat-label { font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; font-weight: var(--fw-semibold); }
+
+        .mock-table {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-btn);
+            overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+        .mock-table-header {
+            display: grid; grid-template-columns: 2fr 1fr 1fr;
+            background: var(--surface); padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px; text-transform: uppercase; font-weight: var(--fw-semibold); color: var(--text-secondary); letter-spacing: 0.05em;
+        }
+        .mock-deal {
+            display: grid; grid-template-columns: 2fr 1fr 1fr; align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: var(--text-small); color: var(--text-primary);
+        }
+        .mock-deal:last-child { border-bottom: none; }
+        .mock-deal-name { display: flex; align-items: center; gap: var(--xs); font-weight: var(--fw-semibold); }
+        .mock-deal-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .mock-deal-score { font-weight: var(--fw-bold); }
+
+        .mock-chart-container {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-btn);
+            padding: var(--sm);
+            flex: 1;
+            display: flex; align-items: flex-end; gap: 12px;
+            background: var(--surface);
+        }
+        .mock-chart-bar { flex: 1; background: var(--accent); border-radius: 4px 4px 0 0; opacity: 0.8; }
+        .mock-chart-bar:hover { opacity: 1; }
+
+        /* ============================================
+           TRUST BAR
+           ============================================ */
+        .trust-bar { background: var(--surface-alt); padding: var(--xl) 0; }
+        .trust-label {
+            text-align: center;
+            font-size: var(--text-body); color: var(--text-secondary);
+            text-transform: uppercase; letter-spacing: 0.02em;
+            font-weight: var(--fw-semibold); margin-bottom: var(--xl);
+        }
+        .trust-logos {
+            display: flex; justify-content: center; gap: var(--2xl);
+            flex-wrap: wrap; align-items: center;
+        }
+        .trust-logo-text {
+            font-size: var(--text-h3);
+            font-weight: var(--fw-semibold);
+            color: var(--primary);
+        }
+
+        /* ============================================
+           STATS SECTION — contained card per Figma
+           ============================================ */
+        .stats-section { background: var(--surface-alt); padding: var(--xl) 0; }
+        .stats-card {
+            background: var(--primary);
+            border-radius: var(--radius-card);
+            padding: var(--2xl) var(--3xl);
+        }
+        .stats-grid { display: flex; justify-content: center; align-items: center; gap: var(--2xl); }
+        .stat-item { text-align: center; flex: 1; }
+        .stat-number {
+            display: block; font-size: 4rem; font-weight: var(--fw-bold);
+            color: var(--accent); line-height: var(--lh-heading); margin-bottom: var(--xs);
+        }
+        .stat-label {
+            font-size: var(--text-small); color: var(--border);
+            text-transform: uppercase; letter-spacing: 0.02em;
+            font-weight: var(--fw-semibold);
+        }
+
+        /* ============================================
+           FEATURES — bento grid
+           ============================================ */
+        .features-section { background-color: var(--surface-alt); }
+        .section-header { margin-bottom: var(--xl); }
+        .section-header h2 { margin-bottom: var(--sm); }
+        .section-header p { color: var(--text-secondary); font-size: 1.125rem; margin-bottom: 0; }
+
+        .grid-bento {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--sm);
+        }
+        .grid-bento .card { position: relative; overflow: hidden; padding: 0; }
+        .grid-bento .card:nth-child(1) { grid-column: span 2; }
+        .grid-bento .card:nth-child(2) { grid-column: span 1; }
+        .grid-bento .card:nth-child(3) { grid-column: span 1; }
+        .grid-bento .card:nth-child(4) { grid-column: span 1; }
+        .grid-bento .card:nth-child(5) { grid-column: span 1; }
+        .grid-bento .card:nth-child(6) { grid-column: span 2; }
+
+        .bento-visual {
+            height: 214px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            padding: var(--lg) var(--md);
+        }
+
+        .card-texts {
+            padding: var(--sm) var(--md) var(--md) var(--md);
+            display: flex;
+            flex-direction: column;
+            gap: var(--xs);
+        }
+        .card-texts h3 { margin-bottom: 0; color: var(--primary); }
+        .card-texts p { margin-bottom: 0; color: var(--text-secondary); font-size: var(--text-body); line-height: 1.5; }
+
+        /* ============================================
+           TESTIMONIAL — dark card, side-by-side per Figma
+           ============================================ */
+        .testimonial-section { background-color: var(--surface-alt); padding: var(--xl) 0; }
+        .testimonial-card {
+            background-color: var(--primary);
+            border-radius: var(--radius-card);
+            padding: var(--xl) var(--3xl);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: var(--2xl);
+        }
+        .testimonial-stats {
+            display: flex;
+            flex-direction: column;
+            gap: var(--xl);
+            padding-top: var(--sm);
+            flex-shrink: 0;
+        }
+        .review-badge { display: flex; flex-direction: column; gap: var(--xs); align-items: flex-start; }
+        .review-stars { color: var(--warm); font-size: var(--text-h3); letter-spacing: 0.02em; line-height: 1.2; }
+        .review-score-row { display: flex; gap: var(--sm); align-items: center; }
+        .review-badge-score { font-size: var(--text-h2); font-weight: var(--fw-bold); color: var(--border); line-height: 1.2; }
+        .review-badge-logo { height: 28px; width: auto; }
+
+        .testimonial-content { flex: 1; min-width: 0; max-width: 800px; display: flex; flex-direction: column; align-items: flex-start; padding-bottom: 32px; }
+        .quote-icon { color: rgba(245,158,11,0.4); width: 60px; height: 60px; margin-bottom: -32px; }
+        .testimonial-text {
+            font-size: var(--text-h3); line-height: 1.5; color: var(--white);
+            font-weight: var(--fw-regular); margin-bottom: var(--md); font-style: italic;
+            padding-left: var(--xs);
+            position: relative; z-index: 1;
+        }
+        .testimonial-author { padding-left: var(--xs); }
+        .author-name { font-weight: var(--fw-bold); color: var(--border); font-size: 1.125rem; }
+        .author-title { color: var(--border); font-size: var(--text-small); margin-bottom: 0; }
+
+        /* ============================================
+           HOW IT WORKS — steps per Figma
+           ============================================ */
+        .steps-section { background-color: var(--surface-alt); }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--md);
+        }
+        .step-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: var(--sm) 0 var(--sm) var(--md);
+            position: relative;
+            text-align: left;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        .step-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: var(--xs);
+        }
+        .step-card h3 {
+            color: var(--text-primary);
+            margin-bottom: 0;
+            font-size: var(--text-h3);
+            font-weight: var(--fw-semibold);
+            letter-spacing: -0.01em;
+        }
+        .step-card p {
+            color: var(--primary);
+            margin-bottom: 0;
+            font-size: var(--text-body);
+            line-height: 1.5;
+            font-weight: var(--fw-regular);
+            opacity: 0.95;
+        }
+        .step-card-number {
+            flex-shrink: 0;
+            font-size: clamp(6rem, 10vw, 12rem);
+            font-weight: var(--fw-bold);
+            color: rgba(59,130,246,0.08);
+            line-height: 0.85;
+            user-select: none;
+            pointer-events: none;
+            margin-right: -4px;
+        }
+
+        /* ============================================
+           BOTTOM CTA — contained dark card per Figma
+           ============================================ */
+        .bottom-cta { background-color: var(--surface-alt); }
+        .bottom-cta-card {
+            background-color: var(--primary);
+            border-radius: var(--radius-card);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: var(--2xl) var(--3xl);
+        }
+        .bottom-cta-bg {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1400px; height: 800px;
+            opacity: 0.05; z-index: 0; pointer-events: none;
+        }
+        .bottom-cta-inner { position: relative; z-index: 10; }
+        .bottom-cta h2 { color: var(--white); }
+        .bottom-cta p { color: var(--border); font-size: 1.125rem; max-width: 800px; margin-inline: auto; }
+        .cta-actions { display: flex; gap: var(--sm); justify-content: center; padding-top: var(--xs); }
+
+        /* ============================================
+           FOOTER — per Figma
+           ============================================ */
+        .footer { background-color: var(--surface); padding: var(--xl) 0 var(--md) 0; }
+        .footer-top {
+            display: flex; flex-direction: column; align-items: center;
+            gap: var(--md);
+        }
+        .footer .logo { color: var(--text-primary); }
+        .footer-nav {
+            display: flex; gap: var(--lg); align-items: center;
+        }
+        .footer-nav a {
+            color: var(--text-secondary);
+            font-size: var(--text-small);
+            font-weight: var(--fw-semibold);
+            padding: 0 var(--xs);
+            transition: color 0.2s;
+        }
+        .footer-nav a:hover { color: var(--text-primary); }
+        .footer-bottom {
+            margin-top: var(--lg);
+            padding: var(--md) 0;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: var(--text-small);
+        }
+        .footer-bottom p { margin-bottom: 0; font-size: var(--text-small); }
+        .footer-legal-links { display: flex; gap: var(--md); }
+        .footer-legal-links a { color: var(--text-secondary); transition: color 0.2s; }
+        .footer-legal-links a:hover { color: var(--text-primary); }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        .fade-in-up {
+            opacity: 0; transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+            will-change: opacity, transform;
+        }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in-up { opacity: 1; transform: none; transition: none; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .hero-content { grid-template-columns: 1fr; gap: var(--xl); }
+            .dashboard-mock { height: 400px; }
+            .mock-sidebar { width: 180px; }
+            .grid-bento { grid-template-columns: repeat(2, 1fr); }
+            .grid-bento .card:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+            .grid-bento .card:nth-child(1) { grid-column: span 2; }
+            .grid-bento .card:nth-child(6) { grid-column: span 2; }
+            .testimonial-card { padding: var(--xl) var(--xl); gap: var(--xl); }
+            .stats-card { padding: var(--xl); }
+        }
+
+        @media (max-width: 799px) {
+            :root {
+                --text-h1: 2.5rem;
+                --text-h2: 1.75rem;
+                --3xl: 64px;
+            }
+
+            /* Container mobile padding */
+            .container { padding: 0 var(--md); }
+
+            /* Nav mobile */
+            .nav-toggle { display: flex; }
+            .nav-actions { display: none; }
+            .nav-links {
+                display: none; position: absolute;
+                top: 72px; left: 0; right: 0;
+                bottom: 0;
+                background: var(--surface-alt);
+                flex-direction: column;
+                padding: var(--md); gap: var(--md);
+                border-top: 1px solid var(--border);
+                box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+                align-items: flex-start;
+                height: calc(100vh - 72px);
+                max-width: 400px;
+                overflow-y: auto;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links .nav-link { text-align: left; }
+            .nav-mobile-cta { display: block; margin-top: auto; width: 100%; }
+            .nav-mobile-cta .btn { width: 100%; }
+
+            /* Hero mobile */
+            .hero-content { grid-template-columns: 1fr; text-align: center; gap: var(--xl); }
+            .hero-text { text-align: center; }
+            .hero h1 { max-width: none; }
+            .hero p { max-width: none; margin-inline: auto; }
+            .hero-actions { flex-direction: column; align-items: stretch; justify-content: center; }
+            .hero-actions .btn { width: 100%; }
+            .dashboard-mock { height: auto; }
+            .mock-sidebar { display: none; }
+            .mock-body { padding: var(--sm); gap: var(--sm); }
+            .mock-stat-row { grid-template-columns: repeat(3, 1fr); gap: var(--xs); }
+            .mock-stat { padding: var(--xs); }
+            .mock-stat-value { font-size: 1rem; }
+            .mock-stat-label { font-size: 9px; }
+            .mock-chart-container { height: 80px; flex: none; }
+            .mock-table-header { font-size: 9px; }
+            .mock-deal { font-size: 12px; padding: var(--xs); }
+
+            /* Stats mobile */
+            .stats-grid { flex-direction: column; gap: var(--lg); }
+            .stats-card { padding: var(--xl) var(--md); }
+            .stat-number { font-size: 3rem; }
+
+            /* Bento mobile */
+            .grid-bento { grid-template-columns: 1fr; }
+            .grid-bento .card:nth-child(1),
+            .grid-bento .card:nth-child(6) { grid-column: span 1; }
+
+            /* Testimonial mobile */
+            .testimonial-card { flex-direction: column; padding: var(--xl) var(--md); gap: var(--lg); }
+            .testimonial-stats { flex-direction: row; gap: var(--lg); }
+            .testimonial-text { font-size: 1.25rem; }
+
+            /* Steps mobile */
+            .steps-grid { grid-template-columns: 1fr; }
+
+            /* CTA mobile */
+            .cta-actions { flex-direction: column; align-items: stretch; }
+            .bottom-cta-card { padding: var(--xl) var(--md); }
+
+            /* Footer mobile */
+            .footer-top { gap: var(--sm); }
+            .footer-nav { flex-wrap: wrap; gap: var(--sm); justify-content: center; }
+            .footer-bottom { flex-direction: column; gap: var(--sm); text-align: center; }
+
+            /* Trust mobile */
+            .trust-logos { gap: var(--lg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Skip Navigation — Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation — white header per Figma -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a href="#" class="logo" aria-label="Signalflow — home">
+                signalflow
+            </a>
+
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <ul class="nav-links" id="nav-menu" role="list">
+                <li><a href="#product" class="nav-link">Product</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#customers" class="nav-link">Customers</a></li>
+                <li><a href="#docs" class="nav-link">Docs</a></li>
+                <li class="nav-mobile-cta"><a href="#" class="btn btn-primary">Get Started</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+
+        <!-- Hero Section — white bg, split layout per Figma -->
+        <header class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="badge fade-in-up">
+                        <span class="badge-dot" aria-hidden="true"></span>
+                        Now with Salesforce + HubSpot integration
+                    </span>
+                    <h1 class="fade-in-up stagger-1">Know Which Deals Will Close Before Your Reps Do</h1>
+                    <p class="fade-in-up stagger-2">Signalflow connects your CRM, marketing automation, and product usage data to surface pipeline intelligence that actually helps you hit your number.</p>
+                    <div class="hero-actions fade-in-up stagger-3">
+                        <a href="#" class="btn btn-primary">Start Free Trial</a>
+                        <a href="#" class="btn btn-secondary">Watch Demo</a>
+                    </div>
+                </div>
+                <div class="hero-visual fade-in-up stagger-3" aria-hidden="true">
+                    <div class="dashboard-mock">
+                        <div class="mock-sidebar">
+                            <div class="mock-dots" style="margin-bottom: var(--sm);">
+                                <span class="mock-dot mock-dot--red"></span>
+                                <span class="mock-dot mock-dot--yellow"></span>
+                                <span class="mock-dot mock-dot--green"></span>
+                            </div>
+                            <div class="mock-nav-item active">
+                                <div class="mock-nav-icon"></div>
+                                Pipeline Overview
+                            </div>
+                            <div class="mock-nav-item">
+                                <div class="mock-nav-icon"></div>
+                                Deal Signals
+                            </div>
+                            <div class="mock-nav-item">
+                                <div class="mock-nav-icon"></div>
+                                Forecast
+                            </div>
+                        </div>
+                        <div class="mock-main">
+                            <div class="mock-header">
+                                <span class="mock-title">Q3 Pipeline Overview</span>
+                            </div>
+                            <div class="mock-body">
+                                <div class="mock-stat-row">
+                                    <div class="mock-stat">
+                                        <span class="mock-stat-label">Active Pipe</span>
+                                        <span class="mock-stat-value">$2.4M</span>
+                                    </div>
+                                    <div class="mock-stat">
+                                        <span class="mock-stat-label">Win Rate</span>
+                                        <span class="mock-stat-value mock-stat-value--green">34% <span style="font-size: 12px">&#8593;</span></span>
+                                    </div>
+                                    <div class="mock-stat">
+                                        <span class="mock-stat-label">Forecast</span>
+                                        <span class="mock-stat-value mock-stat-value--green">91%</span>
+                                    </div>
+                                </div>
+                                <div class="mock-chart-container">
+                                    <div class="mock-chart-bar" style="height: 30%"></div>
+                                    <div class="mock-chart-bar" style="height: 50%"></div>
+                                    <div class="mock-chart-bar" style="height: 40%"></div>
+                                    <div class="mock-chart-bar" style="height: 70%"></div>
+                                    <div class="mock-chart-bar" style="height: 60%"></div>
+                                    <div class="mock-chart-bar" style="height: 85%"></div>
+                                    <div class="mock-chart-bar" style="height: 100%"></div>
+                                </div>
+                                <div class="mock-table">
+                                    <div class="mock-table-header">
+                                        <span>Deal</span>
+                                        <span>Amount</span>
+                                        <span>Score</span>
+                                    </div>
+                                    <div class="mock-deal">
+                                        <span class="mock-deal-name"><span class="mock-deal-dot" style="background:#22C55E"></span> Acme Corp</span>
+                                        <span>$340k</span>
+                                        <span class="mock-deal-score">92%</span>
+                                    </div>
+                                    <div class="mock-deal">
+                                        <span class="mock-deal-name"><span class="mock-deal-dot" style="background:var(--warm)"></span> Northwind</span>
+                                        <span>$180k</span>
+                                        <span class="mock-deal-score">67%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Trust Bar -->
+        <section class="trust-bar" aria-label="Trusted companies">
+            <div class="container">
+                <p class="trust-label">Trusted by 200+ B2B revenue teams</p>
+                <div class="trust-logos" aria-hidden="true">
+                    <span class="trust-logo-text">TechCorp</span>
+                    <span class="trust-logo-text">GlobalData</span>
+                    <span class="trust-logo-text">NuanceSystems</span>
+                    <span class="trust-logo-text">ApexSaaS</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section — contained card -->
+        <section class="stats-section" aria-label="Key results">
+            <div class="container">
+                <div class="stats-card">
+                    <div class="stats-grid">
+                        <div class="stat-item fade-in-up">
+                            <span class="stat-number" data-target="34" data-suffix="%">0%</span>
+                            <span class="stat-label">Increase in win rate</span>
+                        </div>
+                        <div class="stat-item fade-in-up stagger-1">
+                            <span class="stat-number" data-target="2.3" data-suffix="x">0x</span>
+                            <span class="stat-label">Faster deal velocity</span>
+                        </div>
+                        <div class="stat-item fade-in-up stagger-2">
+                            <span class="stat-number" data-target="91" data-suffix="%">0%</span>
+                            <span class="stat-label">Forecast accuracy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section — bento grid -->
+        <section id="product" class="section features-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up max-w-prose">
+                    <h2>Everything You Need to Hit Your Number</h2>
+                    <p>One platform that connects the dots across your entire revenue engine.</p>
+                </div>
+
+                <div class="grid-bento">
+                    <!-- Row 1: 2fr + 1fr + 1fr -->
+                    <div class="card fade-in-up">
+                        <div class="bento-visual" aria-hidden="true">
+                            <svg viewBox="0 0 320 149" fill="none" style="width: 320px; height: 149px;">
+                                <rect x="10" y="10" width="300" height="129" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>
+                                <circle cx="100" cy="50" r="24" fill="rgba(59,130,246,0.1)"/>
+                                <circle cx="100" cy="50" r="10" fill="var(--accent)"/>
+                                <line x1="140" y1="42" x2="270" y2="42" stroke="var(--border)" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="140" y1="58" x2="210" y2="58" stroke="var(--border)" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M10 90 L310 90" stroke="var(--border)" stroke-width="1"/>
+                                <text x="160" y="118" text-anchor="middle" fill="var(--text-secondary)" font-size="12" font-weight="700" font-family="Inter, sans-serif">AI Scoring Active</text>
+                            </svg>
+                        </div>
+                        <div class="card-texts">
+                            <h3>Pipeline Scoring</h3>
+                            <p>ML-powered deal scoring that learns from your historical close patterns. Know which deals are real and which are wishful thinking.</p>
+                        </div>
+                    </div>
+
+                    <div class="card fade-in-up stagger-1">
+                        <div class="bento-visual" aria-hidden="true">
+                            <svg viewBox="0 0 300 120" fill="none" style="width:100%; height:100%;">
+                                <rect x="50" y="20" width="200" height="80" rx="8" fill="var(--primary)"/>
+                                <circle cx="80" cy="60" r="12" fill="#EF4444" opacity="0.2"/>
+                                <circle cx="80" cy="60" r="4" fill="#EF4444"/>
+                                <line x1="110" y1="55" x2="220" y2="55" stroke="var(--white)" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+                                <line x1="110" y1="65" x2="180" y2="65" stroke="var(--white)" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                            </svg>
+                        </div>
+                        <div class="card-texts">
+                            <h3>Alert System</h3>
+                            <p>Real-time Slack and email alerts when deals show risk signals or buying intent spikes.</p>
+                        </div>
+                    </div>
+
+                    <div class="card fade-in-up stagger-2">
+                        <div class="bento-visual" aria-hidden="true">
+                            <svg viewBox="0 0 150 120" fill="none" style="width:100%; height:100%;">
+                                <rect x="35" y="20" width="80" height="80" rx="40" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                <circle cx="75" cy="60" r="20" fill="rgba(59,130,246,0.1)"/>
+                                <circle cx="75" cy="60" r="8" fill="var(--accent)"/>
+                            </svg>
+                        </div>
+                        <div class="card-texts">
+                            <h3>Data Unification</h3>
+                            <p>Connect your CRM, MAP, product analytics, and conversation intelligence in one place.</p>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: 1fr + 1fr + 2fr -->
+                    <div class="card fade-in-up">
+                        <div class="bento-visual" aria-hidden="true">
+                            <svg viewBox="0 0 164 134" fill="none" style="width: 164px; height: 134px;">
+                                <rect x="20" y="40" width="24" height="74" rx="2" fill="var(--border)"/>
+                                <rect x="54" y="64" width="24" height="50" rx="2" fill="var(--border)"/>
+                                <rect x="88" y="30" width="24" height="84" rx="2" fill="rgba(59,130,246,0.4)"/>
+                                <rect x="122" y="10" width="24" height="104" rx="2" fill="var(--accent)"/>
+                            </svg>
+                        </div>
+                        <div class="card-texts">
+                            <h3>Revenue Forecasting</h3>
+                            <p>Bottom-up forecasting that uses actual engagement data instead of rep gut feel.</p>
+                        </div>
+                    </div>
+
+                    <div class="card fade-in-up stagger-1">
+                        <div class="bento-visual" aria-hidden="true">
+                            <svg viewBox="0 0 300 120" fill="none" style="width:100%; height:100%;">
+                                <rect x="40" y="30" width="220" height="60" rx="30" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>
+                                <circle cx="70" cy="60" r="16" fill="rgba(245,158,11,0.15)"/>
+                                <path d="M65 60 L75 60 M70 55 L70 65" stroke="var(--warm)" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="100" y1="55" x2="200" y2="55" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="100" y1="65" x2="160" y2="65" stroke="var(--border)" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="card-texts">
+                            <h3>Rep Coaching</h3>
+                            <p>AI-generated deal recommendations for every rep, every day. What to prioritize and what to say.</p>
+                        </div>
+                    </div>
+
+                    <div class="card fade-in-up stagger-2">
+                        <div class="bento-visual" aria-hidden="true">
+                            <svg viewBox="0 0 448 89" fill="none" style="width: 100%; height: 100%;">
+                                <path d="M0 60 Q 112 10, 224 60 T 448 60" stroke="var(--accent)" stroke-width="2" fill="none"/>
+                                <path d="M0 70 Q 112 20, 224 70 T 448 70" stroke="rgba(59,130,246,0.2)" stroke-width="2" fill="none"/>
+                                <circle cx="224" cy="60" r="4" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="card-texts">
+                            <h3>Signal Detection</h3>
+                            <p>Automatically surface buying signals from product usage, email engagement, and content consumption.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Section — dark card, side-by-side -->
+        <section id="customers" class="testimonial-section">
+            <div class="container">
+                <div class="testimonial-card fade-in-up">
+                    <div class="testimonial-stats">
+                        <div class="review-badge">
+                            <span class="review-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <div class="review-score-row">
+                                <span class="review-badge-score">4.8</span>
+                                <svg class="review-badge-logo" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="G2">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M28 14C28 21.7319 21.7319 28 14 28C6.26808 28 0 21.7319 0 14C0 6.26808 6.26808 0 14 0C21.7319 0 28 6.26808 28 14Z" fill="#FF492C"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M20.0675 10.7219H17.6749C17.7399 10.3469 17.9712 10.1377 18.4412 9.89974L18.8821 9.67613C19.67 9.27242 20.0892 8.81804 20.0892 8.07514C20.0892 7.60637 19.9086 7.23845 19.5471 6.97178C19.1929 6.70488 18.7592 6.57496 18.2604 6.57496C17.8628 6.57496 17.5013 6.67598 17.1689 6.88509C16.8436 7.08714 16.5978 7.34675 16.4461 7.67122L17.1401 8.36366C17.4074 7.82275 17.7978 7.55586 18.311 7.55586C18.7448 7.55586 19.0123 7.77952 19.0123 8.08948C19.0123 8.34926 18.8821 8.56548 18.3833 8.81804L18.1014 8.95502C17.487 9.26514 17.0605 9.6185 16.8147 10.0224C16.569 10.419 16.4461 10.931 16.4461 11.5442V11.71H20.0675V10.7219Z" fill="white"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M19.7423 12.855H15.7868L13.8092 16.2812H17.7647L19.7423 19.7076L21.7199 16.2812L19.7423 12.855Z" fill="white"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M14.1443 18.57C11.6226 18.57 9.57107 16.52 9.57107 14C9.57107 11.4802 11.6226 9.43012 14.1443 9.43012L15.7098 6.15586C15.2036 6.05545 14.6802 6.00247 14.1443 6.00247C9.72434 6.00247 6.14124 9.58317 6.14124 14C6.14124 18.4171 9.72434 21.9975 14.1443 21.9975C15.9065 21.9975 17.5354 21.428 18.8575 20.4636L17.1236 17.4627C16.3227 18.1519 15.2817 18.57 14.1443 18.57Z" fill="white"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="review-badge">
+                            <span class="review-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <div class="review-score-row">
+                                <span class="review-badge-score">4.7</span>
+                                <svg class="review-badge-logo" viewBox="0 0 81 28" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gartner Peer Insights" style="width: 81px;">
+                                    <g transform="translate(0, 0)">
+                                        <path d="M38.0346 2.80781L37.9274 4.12253H37.3915C36.534 4.12253 36.0873 4.81542 36.0873 5.47278V8.43979H34.5688V2.80781H36.0159L36.0516 3.51847C36.3553 3.03877 36.8913 2.80781 37.5344 2.80781H38.0346Z" fill="white"/>
+                                        <path d="M27.4407 8.43979H25.9043V5.47278C25.9043 4.85095 25.8507 4.06923 24.9753 4.06923C24.1356 4.06923 23.7962 4.67329 23.7962 5.38395V8.43979H22.2598V2.80781H23.6712L23.7069 3.51847C24.0106 3.03877 24.5823 2.66567 25.4041 2.66567C26.9405 2.66567 27.4228 3.7672 27.4228 4.90425V8.43979H27.4407Z" fill="white"/>
+                                        <path d="M21.5988 7.12506L21.4916 8.40425C21.1165 8.51085 20.7949 8.52862 20.4019 8.52862C18.9548 8.52862 18.5439 7.87126 18.5439 6.55654V1.22659H20.0803V2.80781H21.5988L21.4916 4.12253H20.0803V6.44994C20.0803 6.98293 20.2232 7.2672 20.777 7.2672C21.0093 7.2672 21.2772 7.23166 21.5988 7.12506Z" fill="white"/>
+                                        <path d="M18.0437 2.80781L17.9186 4.12253H17.5077C16.6502 4.12253 16.2214 4.81542 16.2214 5.47278V8.43979H14.685V2.80781H16.1321L16.1678 3.51847C16.4715 3.03877 17.0075 2.80781 17.6685 2.80781H18.0437Z" fill="white"/>
+                                        <path d="M7.80701 7.81796C6.77084 8.36872 5.73467 8.68852 4.35906 8.65298C1.82223 8.56415 0 7.0007 0 4.35349C0 1.72405 1.8401 0.0362321 4.35906 0.000699059C5.64535 -0.0170674 6.78871 0.302729 7.68196 1.08446L6.61006 2.16821C6.03838 1.70628 5.23445 1.43979 4.26974 1.47532C2.67975 1.54638 1.71504 2.70121 1.69718 4.26466C1.67931 5.97024 2.73335 7.14283 4.37693 7.19613C5.14513 7.2139 5.69894 7.1073 6.1813 6.8941V5.15298H4.46626L4.57345 3.7139H7.78915V7.81796H7.80701Z" fill="white"/>
+                                        <path d="M32.3357 4.99308C32.2821 4.28242 31.7461 3.83826 31.0137 3.85603C30.2633 3.89156 29.781 4.37126 29.6738 4.99308H32.3357ZM33.8542 6.16567H29.6559C29.781 6.87633 30.3527 7.3205 31.0494 7.33826C31.7461 7.35603 32.1213 7.14283 32.6215 6.64537L33.622 7.40933C32.9074 8.27989 32.0677 8.59968 31.0851 8.59968C29.388 8.59968 28.1017 7.40933 28.1017 5.65045C28.1017 3.89156 29.3701 2.70121 31.0137 2.70121C32.8359 2.70121 33.8185 3.80273 33.8185 5.73928V6.16567H33.8542Z" fill="white"/>
+                                        <path d="M12.2733 5.98801H12.0589C11.3443 5.98801 10.058 6.02354 10.0759 6.76973C10.0759 7.83572 12.2733 7.49816 12.2733 6.21897V5.98801ZM13.7382 4.76212V8.43978H12.3983L12.3626 7.88902C11.9517 8.40425 11.2728 8.58192 10.594 8.58192C9.55779 8.58192 8.57521 8.06669 8.55734 6.87633C8.52161 5.01085 10.6654 4.86872 12.0232 4.86872H12.2911V4.79765C12.2911 4.17583 11.8802 3.83826 11.112 3.83826C10.5582 3.83826 10.0044 4.05146 9.61138 4.44232L8.73599 3.554C9.53992 2.9144 10.3617 2.66567 11.255 2.66567C12.97 2.68344 13.7382 3.48293 13.7382 4.76212Z" fill="white"/>
+                                        <path d="M37.3022 7.72913V7.46263H37.4808C37.5701 7.46263 37.6773 7.48039 37.6773 7.58699C37.6773 7.72913 37.5701 7.72913 37.4629 7.72913H37.3022ZM37.3022 7.85349H37.4629L37.6952 8.22659H37.8381L37.588 7.83572C37.7131 7.81796 37.8202 7.74689 37.8202 7.58699C37.8202 7.40933 37.7131 7.33826 37.5165 7.33826H37.1592V8.20882H37.2843V7.85349H37.3022ZM37.4629 8.54638C37.8738 8.54638 38.2311 8.22659 38.2311 7.78243C38.2311 7.35603 37.8738 7.03623 37.4629 7.03623C37.052 7.03623 36.6947 7.35603 36.6947 7.78243C36.6947 8.22659 37.0342 8.54638 37.4629 8.54638ZM36.8377 7.78243C36.8377 7.4271 37.1056 7.1606 37.4629 7.1606C37.8024 7.1606 38.0882 7.4271 38.0882 7.78243C38.0882 8.15552 37.8202 8.42202 37.4629 8.42202C37.1056 8.42202 36.8377 8.15552 36.8377 7.78243Z" fill="white"/>
+                                    </g>
+                                    <g transform="translate(0.62, 14.4)">
+                                        <path d="M6.39568 3.74873V3.80203C6.39568 5.93401 4.78783 6.76904 2.8584 6.76904H1.21482V10.8553H3.16859e-08V0.81726H2.87627C4.80569 0.81726 6.39568 1.67005 6.39568 3.74873ZM5.18086 3.8198V3.7665C5.18086 2.34518 4.32334 1.81218 2.96559 1.81218H1.23269V5.82741H2.94773C4.3948 5.80964 5.18086 5.11675 5.18086 3.8198Z" fill="white"/>
+                                        <path d="M6.73511 7.28426V7.17767C6.73511 4.95685 8.16431 3.41117 10.2009 3.41117C11.916 3.41117 13.5238 4.44162 13.5238 7.07107V7.44416H7.9678C8.02139 9.11421 8.82532 10.0381 10.3438 10.0381C11.4872 10.0381 12.1482 9.61168 12.309 8.75888H13.4881C13.238 10.2335 12.0053 11.0152 10.326 11.0152C8.23577 10.9975 6.73511 9.54061 6.73511 7.28426ZM10.2188 4.37056C9.02184 4.37056 8.21791 5.18782 8.02139 6.48477H12.3447C12.2197 4.97462 11.4336 4.37056 10.2188 4.37056Z" fill="white"/>
+                                        <path d="M14.56 7.28426V7.17767C14.56 4.95685 15.9892 3.41117 18.0258 3.41117C19.7408 3.41117 21.3487 4.44162 21.3487 7.07107V7.44416H15.7748C15.8284 9.11421 16.6323 10.0381 18.1509 10.0381C19.2942 10.0381 19.9552 9.61168 20.116 8.75888H21.2951C21.045 10.2335 19.8123 11.0152 18.133 11.0152C16.0428 10.9975 14.56 9.54061 14.56 7.28426ZM18.0258 4.37056C16.8288 4.37056 16.0249 5.18782 15.8105 6.48477H20.1339C20.0446 4.97462 19.2406 4.37056 18.0258 4.37056Z" fill="white"/>
+                                        <path d="M24.0106 4.83249C24.4751 3.99746 25.1182 3.42893 26.4402 3.37563V4.47716C24.9574 4.54822 24.0106 5.01015 24.0106 6.82234V10.8553H22.8315V3.51777H24.0106V4.83249Z" fill="white"/>
+                                        <path d="M31.5854 10.8731H30.3527V0.81726H31.5854V10.8731Z" fill="#40B3E1"/>
+                                        <path d="M34.4795 4.69036C34.8189 3.99746 35.6407 3.3934 36.8555 3.3934C38.3919 3.3934 39.4638 4.22843 39.4638 6.36041V10.8731H38.2847V6.27157C38.2847 4.97462 37.7309 4.40609 36.5518 4.40609C35.4621 4.40609 34.4795 5.09899 34.4795 6.41371V10.8731H33.3004V3.51777H34.4795V4.69036Z" fill="#40B3E1"/>
+                                        <path d="M40.4107 8.61675H41.554C41.6434 9.48731 42.1079 10.0381 43.3048 10.0381C44.4124 10.0381 44.9127 9.66498 44.9127 8.86548C44.9127 8.06599 44.341 7.83503 43.1798 7.62183C41.2503 7.2665 40.6072 6.7335 40.6072 5.45432C40.6072 4.0863 41.9471 3.3934 43.1083 3.3934C44.4303 3.3934 45.5915 3.9264 45.788 5.52538H44.6626C44.5018 4.72589 44.0373 4.37056 43.1083 4.37056C42.2508 4.37056 41.7148 4.79695 41.7148 5.41878C41.7148 6.07614 42.09 6.34264 43.4477 6.59137C44.9841 6.87564 46.056 7.2132 46.056 8.77665C46.056 10.1091 45.1449 11.0152 43.3405 11.0152C41.554 10.9975 40.4821 10.1091 40.4107 8.61675Z" fill="#40B3E1"/>
+                                        <path d="M47.1458 1.20812C47.1458 0.781726 47.4852 0.426396 47.9318 0.426396C48.3785 0.426396 48.7179 0.76396 48.7179 1.19036C48.7179 1.61675 48.3785 1.97208 47.9318 1.97208C47.5031 1.97208 47.1458 1.63452 47.1458 1.20812ZM48.5393 10.8731H47.3602V3.51777H48.5393V10.8731Z" fill="#40B3E1"/>
+                                        <path d="M50.0042 11.2995H51.2011C51.3798 12.1523 52.0765 12.5787 53.345 12.5787C54.792 12.5787 55.721 11.8858 55.721 10.3046V9.23858C55.1672 10.0914 54.2382 10.6066 53.2199 10.6244C51.2726 10.6244 49.8434 9.16751 49.8434 7.14213V7.03553C49.8434 5.04569 51.2547 3.37563 53.2914 3.37563C54.524 3.37563 55.2922 3.96193 55.7031 4.69036V3.51777H56.8644V10.3756C56.8465 12.5076 55.3994 13.5558 53.3271 13.5558C51.1654 13.5736 50.2007 12.5431 50.0042 11.2995ZM55.7567 7.07107V6.96447C55.7567 5.31218 54.8456 4.35279 53.4164 4.35279C51.9515 4.35279 51.0761 5.43655 51.0761 6.98223V7.08883C51.0761 8.68782 52.1123 9.64721 53.3628 9.64721C54.7206 9.66497 55.7567 8.70558 55.7567 7.07107Z" fill="#40B3E1"/>
+                                        <path d="M59.9193 4.69036C60.2587 3.99746 61.0805 3.3934 62.2953 3.3934C63.8139 3.3934 64.9036 4.22843 64.9036 6.36041V10.8731H63.7245V6.27157C63.7245 4.97462 63.1707 4.40609 61.9916 4.40609C60.9019 4.40609 59.9193 5.09899 59.9193 6.41371V10.8731H58.7402V0H59.9193V4.69036Z" fill="#40B3E1"/>
+                                        <path d="M66.7973 9.04315V4.51269H65.7433V3.51777H66.7973V1.84772H67.9764V3.51777H69.7093V4.51269H67.9764V8.93655C67.9764 9.64721 68.298 10.0025 68.8875 10.0025C69.1912 10.0025 69.5128 9.94924 69.7986 9.84264V10.8198C69.4771 10.9264 69.1376 10.9797 68.7982 10.9797C67.4404 10.9797 66.7973 10.1802 66.7973 9.04315Z" fill="#40B3E1"/>
+                                        <path d="M70.3703 8.61675H71.5137C71.603 9.48731 72.0675 10.0381 73.2466 10.0381C74.3721 10.0381 74.8544 9.66498 74.8544 8.86548C74.8544 8.06599 74.2827 7.83503 73.1215 7.62183C71.1921 7.2665 70.549 6.7335 70.549 5.45432C70.549 4.0863 71.8888 3.3934 73.0501 3.3934C74.3721 3.3934 75.5333 3.9264 75.7298 5.52538H74.6043C74.4257 4.72589 73.979 4.37056 73.0501 4.37056C72.1925 4.37056 71.6566 4.79695 71.6566 5.41878C71.6566 6.07614 72.0318 6.34264 73.3895 6.59137C74.9259 6.87564 75.9978 7.2132 75.9978 8.77665C75.9978 10.1091 75.0867 11.0152 73.2823 11.0152C71.4958 10.9975 70.4418 10.1091 70.3703 8.61675Z" fill="#40B3E1"/>
+                                        <path d="M76.9804 9.29188H78.3203V9.55838H77.82V11.0685H77.4806V9.55838H76.9804V9.29188Z" fill="white"/>
+                                        <path d="M79.4636 10.5178L79.9281 9.30965H80.3747V11.0863H80.0353V9.73604L79.4993 11.0863H79.3922L78.8562 9.73604V11.0863H78.5525V9.30965H78.9991L79.4636 10.5178Z" fill="white"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <svg class="quote-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M7.5 6C4.46243 6 2 8.46243 2 11.5V18H9V12H5C5 9.79086 6.79086 8 9 8V6H7.5ZM17.5 6C14.4624 6 12 8.46243 12 11.5V18H19V12H15C15 9.79086 16.7909 8 19 8V6H17.5Z"/>
+                        </svg>
+                        <p class="testimonial-text">"We went from guessing which deals would close to actually knowing. Our forecast accuracy went from 60% to 91% in one quarter. The board finally trusts our numbers."</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">Sarah Chen</span>
+                            <p class="author-title">VP Revenue Operations, Northwind SaaS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it Works — steps per Figma -->
+        <section class="section steps-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up max-w-prose">
+                    <h2>Up and Running in 15 Minutes</h2>
+                </div>
+                <div class="steps-grid">
+                    <!-- Step 1 -->
+                    <div class="step-card fade-in-up">
+                        <div class="step-content">
+                            <h3>Connect Your Stack</h3>
+                            <p>One-click integrations with Salesforce, HubSpot, Marketo, Pendo, Amplitude, Gong, and 40+ other tools.</p>
+                        </div>
+                        <div class="step-card-number" aria-hidden="true">1</div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-card fade-in-up stagger-1">
+                        <div class="step-content">
+                            <h3>Let Signalflow Learn</h3>
+                            <p>Our models analyze your historical deals and engagement patterns to build a custom scoring model.</p>
+                        </div>
+                        <div class="step-card-number" aria-hidden="true">2</div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-card fade-in-up stagger-2">
+                        <div class="step-content">
+                            <h3>Start Closing Smarter</h3>
+                            <p>Get daily deal intelligence delivered to Slack, email, or directly in your CRM. Know where to focus.</p>
+                        </div>
+                        <div class="step-card-number" aria-hidden="true">3</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom CTA — contained dark card -->
+        <section class="section bottom-cta">
+            <div class="container">
+                <div class="bottom-cta-card">
+                    <svg class="bottom-cta-bg" viewBox="0 0 1400 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="700" cy="400" r="300" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+                        <circle cx="700" cy="400" r="400" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                    </svg>
+                    <div class="bottom-cta-inner fade-in-up">
+                        <h2>Stop Losing Deals You Should Have Won</h2>
+                        <p>Join 200+ revenue teams that use Signalflow to hit their number every quarter.</p>
+                        <div class="cta-actions">
+                            <a href="#" class="btn btn-primary">Start Free Trial</a>
+                            <a href="#" class="btn btn-secondary-white">Watch Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer — per Figma -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <a href="#" class="logo" aria-label="Signalflow — home">
+                    signalflow
+                </a>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="#">Product</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Customers</a>
+                    <a href="#">Docs</a>
+                    <a href="#">Contacts</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Signalflow, Inc. All rights reserved.</p>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Intersection Observer for fade-in animations ---
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+            // --- Counter animation for stats ---
+            let countersAnimated = false;
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !countersAnimated) {
+                        countersAnimated = true;
+                        document.querySelectorAll('.stat-number').forEach(el => {
+                            const target = parseFloat(el.dataset.target);
+                            const suffix = el.dataset.suffix || '';
+                            const isDecimal = target % 1 !== 0;
+                            const duration = 1500;
+                            const start = performance.now();
+
+                            function update(now) {
+                                const elapsed = now - start;
+                                const progress = Math.min(elapsed / duration, 1);
+                                const eased = 1 - Math.pow(1 - progress, 3);
+                                const current = target * eased;
+                                el.textContent = (isDecimal ? current.toFixed(1) : Math.floor(current)) + suffix;
+                                if (progress < 1) requestAnimationFrame(update);
+                            }
+                            requestAnimationFrame(update);
+                        });
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            const statsSection = document.querySelector('.stats-section');
+            if (statsSection) statsObserver.observe(statsSection);
+
+            // --- Navbar scroll shadow ---
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }, { passive: true });
+
+            // --- Mobile nav toggle ---
+            const navToggle = document.querySelector('.nav-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            if (navToggle && navLinks) {
+                navToggle.addEventListener('click', () => {
+                    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+                    navToggle.setAttribute('aria-expanded', !expanded);
+                    navLinks.classList.toggle('open');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
