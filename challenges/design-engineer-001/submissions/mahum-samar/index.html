@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>signalflow – Pipeline Intelligence</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #1b2b4b;
+      --color-accent: #3b82f6;
+      --color-accent-hover: #2563eb;
+      --color-warm: #f59e0b;
+      --color-surface: #f8fafc;
+      --color-surface-alt: #ffffff;
+      --color-border: #e2e8f0;
+      --color-text-primary: #1e293b;
+      --color-text-secondary: #64748b;
+
+      --font-family-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-size-h1: 48px;
+      --font-size-h2: 32px;
+      --font-size-h3: 24px;
+      --font-size-body: 16px;
+      --font-size-body-sm: 14px;
+      --font-size-button: 16px;
+      --line-height-heading: 1.2;
+      --line-height-body: 1.5;
+
+      --space-xs: 8px;
+      --space-sm: 16px;
+      --space-md: 24px;
+      --space-lg: 32px;
+      --space-xl: 48px;
+      --space-2xl: 64px;
+      --space-3xl: 96px;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-card: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-inner-soft: 0 1px 2px rgba(0, 0, 0, 0.06) inset;
+
+      --container-width: 1120px;
+      --transition-fast: 150ms ease-out;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-family-sans);
+      font-size: var(--font-size-body);
+      line-height: var(--line-height-body);
+      color: var(--color-text-primary);
+      background-color: var(--color-surface);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-weight: 700;
+    }
+
+    h2,
+    h3 {
+      font-weight: 600;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+      background-color: var(--color-surface);
+    }
+
+    .container {
+      max-width: var(--container-width);
+      margin-inline: auto;
+      padding-inline: var(--space-sm);
+    }
+
+    .section {
+      padding-block: var(--space-xl);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--color-surface);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: var(--space-sm);
+      gap: var(--space-md);
+    }
+
+    .site-nav__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .site-nav__logo-mark {
+      width: 32px;
+      height: 32px;
+      display: inline-block;
+    }
+
+    .site-nav__logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--color-text-primary);
+    }
+
+    .site-nav__links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: var(--font-size-body-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .site-nav__link {
+      padding: 6px 4px;
+      border-radius: var(--radius-sm);
+      transition: color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .site-nav__link:hover,
+    .site-nav__link:focus-visible {
+      color: var(--color-text-primary);
+      background-color: rgba(226, 232, 240, 0.5);
+      outline: none;
+    }
+
+    .site-nav__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-width: 160px;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-button);
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .button--primary {
+      background-color: var(--color-accent);
+      color: #f8fafc;
+      border-color: var(--color-accent-hover);
+      box-shadow: var(--shadow-inner-soft);
+    }
+
+    .button--primary.button--small {
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--font-size-button);
+    }
+
+    .button--secondary.button--small {
+      padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+      font-size: var(--font-size-button);
+    }
+
+    .button--small .hero__play-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .button--small .hero__play-icon img {
+      width: 14px;
+      height: 14px;
+    }
+
+    .button--primary:hover {
+      background-color: var(--color-accent-hover);
+      box-shadow: var(--shadow-inner-soft);
+    }
+
+    .button--primary:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .button--secondary {
+      background-color: transparent;
+      color: var(--color-primary);
+      border: 1px solid var(--color-accent);
+      padding: 12px 24px;
+    }
+
+    .button--secondary:hover {
+      background-color: rgba(59, 130, 246, 0.06);
+    }
+
+    .button--secondary:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 4px 10px 4px 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-warm);
+      background-color: transparent;
+      font-size: 12px;
+      color: var(--color-primary);
+    }
+
+    .eyebrow__pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-warm);
+      box-shadow: var(--shadow-inner-soft);
+      font-weight: 400;
+      color: var(--color-text-primary);
+    }
+
+    .eyebrow__pill img {
+      width: 12px;
+      height: 12px;
+    }
+
+    .hero {
+      padding: var(--space-xl) 0 0;
+      background-color: transparent;
+      background-image: url("assets/bottom-bg.webp");
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-size: 100% auto;
+    }
+
+    .hero__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .hero__content {
+      max-width: 680px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .hero__title {
+      font-size: var(--font-size-h1);
+      line-height: var(--line-height-heading);
+      color: var(--color-text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .hero__subtitle {
+      max-width: 700px;
+      font-size: 18px;
+      color: var(--color-text-secondary);
+      text-align: left;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-top: var(--space-sm);
+    }
+
+    .hero__actions .button {
+      min-height: 52px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      box-sizing: border-box;
+    }
+
+    .hero__actions .button--secondary {
+      padding-left: var(--space-lg);
+      padding-right: 8px;
+    }
+
+    .hero__play-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-accent);
+      box-shadow: var(--shadow-inner-soft);
+    }
+
+    .hero__play-icon img {
+      width: 14px;
+      height: 14px;
+    }
+
+    .hero__media {
+      width: 100%;
+      max-width: 1040px;
+    }
+
+    .hero__media-image {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .hero__media-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Reusable section header */
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin-inline: auto;
+      margin-bottom: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .section-header__title {
+      font-size: var(--font-size-h2);
+      line-height: var(--line-height-heading);
+      color: var(--color-text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .section-header__subtitle {
+      font-size: 18px;
+      color: var(--color-text-secondary);
+    }
+
+    /* Logo / companies strip */
+    .section--logos {
+      padding-block: var(--space-xl);
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xl);
+    }
+
+    .logo-row__label {
+      font-size: var(--font-size-body);
+      color: var(--color-text-secondary);
+      line-height: var(--line-height-body);
+    }
+
+    .logo-row__logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex: 1;
+    }
+
+    .logo-row__item {
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--color-text-secondary);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      .logo-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: var(--space-md);
+      }
+
+      .logo-row__logos {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-sm);
+      }
+
+      .logo-row__item {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .logo-row__item {
+        font-size: 16px;
+      }
+    }
+
+    /* Benefits / feature grid */
+    .section--benefits {
+      padding-block: var(--space-xl);
+    }
+
+    .section--benefits .section-header {
+      max-width: 560px;
+    }
+
+    .section--benefits .section-header__subtitle {
+      max-width: 480px;
+      margin-inline: auto;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+
+    .benefits-column {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .benefit-card {
+      border-radius: var(--radius-card);
+      border: 1px solid var(--color-border);
+      padding: 4px 4px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      overflow: hidden;
+    }
+
+    .benefit-card__media {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .benefit-card__media img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .benefit-card__body {
+      width: 100%;
+      max-width: 260px;
+      padding-inline: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .benefit-card__title {
+      font-size: 18px;
+      text-align: left;
+    }
+
+    .benefit-card__text {
+      font-size: var(--font-size-body);
+      color: var(--color-text-secondary);
+      text-align: left;
+    }
+
+    .benefit-card--tall {
+      grid-row: span 2;
+    }
+
+    .benefit-card--wide {
+      grid-column: 1 / span 2;
+    }
+
+    /* Benefits: tablet – single column, cards stack in order */
+    @media (max-width: 960px) {
+      .benefits-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+
+      .benefits-column {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: auto;
+        gap: var(--space-md);
+      }
+
+      .benefit-card--tall {
+        grid-row: auto;
+      }
+
+      .benefit-card--wide {
+        grid-column: auto;
+      }
+    }
+
+    /* Benefits: mobile – tighter spacing, smaller header */
+    @media (max-width: 640px) {
+      .section--benefits {
+        padding-block: var(--space-xl);
+      }
+
+      .section-header__title {
+        font-size: 24px;
+      }
+
+      .section-header__subtitle {
+        font-size: var(--font-size-body);
+      }
+
+      .benefits-grid {
+        gap: var(--space-sm);
+      }
+
+      .benefits-column {
+        gap: var(--space-sm);
+      }
+
+      .benefit-card__body {
+        max-width: none;
+      }
+    }
+
+    /* Stats section */
+    .section--stats {
+      padding-block: var(--space-xl);
+    }
+
+    .stats-section__inner {
+      max-width: 740px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .stats-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .stat {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .stat__value {
+      font-size: 48px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      line-height: 1;
+      text-align: center;
+    }
+
+    .stat__label {
+      font-size: var(--font-size-body);
+      font-weight: 400;
+      color: var(--color-text-secondary);
+      text-align: center;
+    }
+
+    .stats-row__divider {
+      width: 2px;
+      min-height: 73px;
+      background-color: #b9cdf7;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .stats-row {
+        flex-direction: column;
+        gap: var(--space-lg);
+      }
+
+      .stats-row__divider {
+        width: 60px;
+        min-height: 2px;
+      }
+
+      .stat__value {
+        font-size: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .site-header__inner {
+        flex-wrap: wrap;
+      }
+
+      .site-nav__links {
+        display: none;
+      }
+
+      .hero {
+        padding-block: var(--space-xl);
+      }
+
+      .hero__title {
+        font-size: 36px;
+      }
+
+      .hero__subtitle {
+        font-size: 16px;
+      }
+
+      .hero__actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero__actions .button {
+        width: auto;
+        flex: 0 1 auto;
+      }
+
+      .cta__actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .cta__actions .button {
+        width: auto;
+        flex: 0 1 auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero__title {
+        font-size: 28px;
+      }
+
+      .hero__subtitle {
+        font-size: 14px;
+      }
+
+      .hero__actions .button {
+        padding: var(--space-xs) var(--space-md);
+      }
+
+      .hero__actions .button--secondary {
+        padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+      }
+
+      .hero__play-icon {
+        width: 32px;
+        height: 32px;
+      }
+
+      .hero__play-icon img {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    /* Testimonial section */
+    .section--testimonial {
+      padding-block: var(--space-xl);
+      padding-inline: 0;
+    }
+
+    .testimonial-panel {
+      width: 100%;
+      background-color: var(--color-primary);
+      border-radius: var(--radius-card);
+      padding: var(--space-3xl) var(--space-xl);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xl);
+    }
+
+    .testimonial__head {
+      flex: 0 0 390px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .testimonial__title {
+      font-size: var(--font-size-h2);
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: var(--line-height-heading);
+    }
+
+    .testimonial__subtitle {
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .testimonial__arrows {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .testimonial__arrow {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity var(--transition-fast);
+    }
+
+    .testimonial__arrow:hover,
+    .testimonial__arrow:focus-visible {
+      opacity: 0.85;
+      outline: none;
+    }
+
+    .testimonial__arrow:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .testimonial__arrow img {
+      width: 40px;
+      height: 40px;
+      display: block;
+    }
+
+    .testimonial__carousel-wrap {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .testimonial__track {
+      display: flex;
+      gap: var(--space-md);
+      transition: transform 0.3s ease-out;
+      width: max-content;
+    }
+
+    .testimonial-card {
+      flex: 0 0 363px;
+      width: 363px;
+      min-height: 415px;
+      border-radius: var(--radius-card);
+      padding: 34px 23px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      background-color: #f8fafc;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .testimonial-card__body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-card__stars {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .testimonial-card__stars img {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .testimonial-card__quote {
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--color-text-primary);
+      line-height: var(--line-height-body);
+      margin: 0;
+    }
+
+    .testimonial-card__author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      width: 100%;
+    }
+
+    .testimonial-card__avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      background-color: var(--color-text-primary);
+      flex-shrink: 0;
+    }
+
+    .testimonial-card__info {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .testimonial-card__name {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--color-text-primary);
+    }
+
+    .testimonial-card__role {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--color-text-secondary);
+    }
+
+    @media (max-width: 960px) {
+      .testimonial-panel {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--space-xl);
+      }
+
+      .testimonial__head {
+        flex: none;
+        max-width: none;
+      }
+
+      .testimonial-card {
+        flex: 0 0 320px;
+        width: 320px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .testimonial-panel {
+        padding: var(--space-lg);
+      }
+
+      .testimonial__title {
+        font-size: 24px;
+      }
+
+      .testimonial__subtitle {
+        font-size: var(--font-size-body);
+      }
+
+      .testimonial-card {
+        flex: 0 0 280px;
+        width: 280px;
+        padding: var(--space-md) var(--space-sm);
+      }
+
+      .testimonial-card__quote {
+        font-size: 18px;
+      }
+    }
+
+    /* How it works */
+    .section--how {
+      padding-block: var(--space-xl);
+    }
+
+    .section--how .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section--how .section-header__subtitle {
+      max-width: 600px;
+    }
+
+    .steps-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: var(--space-md);
+    }
+
+    .step-card {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: var(--space-xs) var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .step-card__media {
+      width: 100%;
+      max-width: 335px;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .step-card__media img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .step-card__title {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--color-text-primary);
+      text-align: center;
+    }
+
+    .step-card__text {
+      max-width: 307px;
+      font-size: var(--font-size-body);
+      color: var(--color-text-secondary);
+      text-align: center;
+      margin: 0;
+    }
+
+    @media (max-width: 960px) {
+      .steps-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .step-card__media {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .step-card__text {
+        max-width: none;
+      }
+    }
+
+    /* CTA section */
+    .section--cta {
+      padding-block: var(--space-xl);
+      padding-inline: var(--space-sm);
+    }
+
+    .cta__inner {
+      max-width: 1160px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xl);
+    }
+
+    .cta__media {
+      flex: 0 0 563px;
+      max-width: 100%;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .cta__media img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cta__content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .cta__title {
+      font-size: var(--font-size-h2);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      line-height: var(--line-height-heading);
+      margin: 0;
+    }
+
+    .cta__subtitle {
+      max-width: 412px;
+      font-size: 18px;
+      color: var(--color-text-secondary);
+      margin: 0;
+      text-align: left;
+    }
+
+    .cta__actions {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .cta__actions .button {
+      min-height: 44px;
+      padding-top: var(--space-xs);
+      padding-bottom: var(--space-xs);
+      box-sizing: border-box;
+    }
+
+    .cta__actions .button--secondary {
+      padding-left: var(--space-md);
+      padding-right: var(--space-xs);
+    }
+
+    .cta__actions .hero__play-icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .cta__actions .hero__play-icon img {
+      width: 12px;
+      height: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .cta__inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .cta__media {
+        flex: none;
+        width: 100%;
+        max-width: 563px;
+      }
+
+      .cta__content {
+        align-items: center;
+      }
+
+      .cta__subtitle {
+        text-align: center;
+      }
+
+      .cta__actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cta__title {
+        font-size: 24px;
+      }
+
+      .cta__subtitle {
+        font-size: var(--font-size-body);
+      }
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--color-primary);
+      border-top-left-radius: var(--radius-card);
+      border-top-right-radius: var(--radius-card);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .site-footer__inner {
+      max-width: 1200px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .site-footer__row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: var(--space-2xl);
+    }
+
+    .site-footer__brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .site-footer__logo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .site-footer__logo img {
+      width: 39px;
+      height: 39px;
+      display: block;
+    }
+
+    .site-footer__logo-text {
+      font-size: var(--font-size-h3);
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .site-footer__tagline {
+      font-size: 18px;
+      font-weight: 400;
+      color: #f8fafc;
+      margin: 0;
+    }
+
+    .site-footer__nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .site-footer__link {
+      padding: var(--space-xs);
+      font-size: var(--font-size-body);
+      font-weight: 400;
+      color: #f8fafc;
+      text-decoration: none;
+      transition: opacity var(--transition-fast);
+    }
+
+    .site-footer__link:hover,
+    .site-footer__link:focus-visible {
+      opacity: 0.85;
+      outline: none;
+    }
+
+    .site-footer__copy {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .site-footer__row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .site-footer__brand {
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-footer__nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header" role="banner">
+      <div class="container site-header__inner">
+        <a href="#" class="site-nav__brand" aria-label="Signalflow home">
+          <img src="assets/icon.png" alt="" class="site-nav__logo-mark" />
+          <span class="site-nav__logo-text">signalflow</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <div class="site-nav__links">
+            <a href="#product" class="site-nav__link">Product</a>
+            <a href="#pricing" class="site-nav__link">Pricing</a>
+            <a href="#customers" class="site-nav__link">Customers</a>
+            <a href="#docs" class="site-nav__link">Docs</a>
+          </div>
+        </nav>
+        <div class="site-nav__cta">
+          <a href="#signup" class="button button--primary button--small">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero section" aria-labelledby="hero-title">
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <div class="eyebrow">
+              <span class="eyebrow__pill">
+                <img src="assets/star.png" alt="" />
+                <span>New</span>
+              </span>
+              <span>Now with Salesforce + HubSpot integration</span>
+            </div>
+
+            <h1 id="hero-title" class="hero__title">
+              Know Which Deals Will Close
+              <br />
+              Before Your Reps Do
+            </h1>
+
+            <p class="hero__subtitle">
+              Signalflow connects your CRM, marketing automation, and product usage data to surface pipeline intelligence
+              that actually helps you hit your number.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#signup" class="button button--primary">Start Free Trial</a>
+              <a href="#demo" class="button button--secondary">
+                <span>Watch Demo</span>
+                <span class="hero__play-icon" aria-hidden="true">
+                  <img src="assets/play.png" alt="" />
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__media">
+            <div class="hero__media-image">
+              <img
+                src="assets/dashboard-img.webp"
+                alt="Signalflow pipeline intelligence dashboard showing key deal metrics and forecast"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--logos" aria-label="Customer logos">
+        <div class="container logo-row">
+          <p class="logo-row__label">
+            Trusted by 200+<br />
+            B2B revenue teams
+          </p>
+          <div class="logo-row__logos">
+            <span class="logo-row__item">ACME CORP</span>
+            <span class="logo-row__item">NORTHWIND</span>
+            <span class="logo-row__item">CONTOSO</span>
+            <span class="logo-row__item">FABRIKAM</span>
+            <span class="logo-row__item">WIDGETCO</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--benefits" id="product" aria-labelledby="benefits-title">
+        <div class="container">
+          <header class="section-header">
+            <h2 id="benefits-title" class="section-header__title">
+              Everything you need to run a more confident pipeline
+            </h2>
+            <p class="section-header__subtitle">
+              One platform that connects the dots across your entire revenue engine.
+            </p>
+          </header>
+
+          <div class="benefits-grid">
+            <div class="benefits-column">
+              <article class="benefit-card">
+                <div class="benefit-card__media">
+                  <img src="assets/benefits/scoring.webp" alt="Pipeline scoring interface with deal metrics" />
+                </div>
+                <div class="benefit-card__body">
+                  <h3 class="benefit-card__title">Pipeline Scoring</h3>
+                  <p class="benefit-card__text">
+                    ML-powered scoring based on historical close patterns.
+                  </p>
+                </div>
+              </article>
+
+              <article class="benefit-card benefit-card--tall">
+                <div class="benefit-card__media">
+                  <img src="assets/benefits/unified.webp" alt="Unified view of CRM, marketing, and product data" />
+                </div>
+                <div class="benefit-card__body">
+                  <h3 class="benefit-card__title">Data Unification</h3>
+                  <p class="benefit-card__text">
+                    Connect CRM, marketing, product, and conversation data.
+                  </p>
+                </div>
+              </article>
+
+              <article class="benefit-card">
+                <div class="benefit-card__media">
+                  <img src="assets/benefits/detection.webp" alt="Signal detection across email, product, and content activity" />
+                </div>
+                <div class="benefit-card__body">
+                  <h3 class="benefit-card__title">Signal Detection</h3>
+                  <p class="benefit-card__text">
+                    Surface signals from product, email, and content.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="benefits-column">
+              <article class="benefit-card">
+                <div class="benefit-card__media">
+                  <img src="assets/benefits/forecasting.webp" alt="Revenue forecast chart with engagement signals" />
+                </div>
+                <div class="benefit-card__body">
+                  <h3 class="benefit-card__title">Revenue Forecasting</h3>
+                  <p class="benefit-card__text">
+                    Forecast with real engagement data.
+                  </p>
+                </div>
+              </article>
+
+              <article class="benefit-card">
+                <div class="benefit-card__media">
+                  <img src="assets/benefits/coaching.webp" alt="Rep coaching insights and recommendations" />
+                </div>
+                <div class="benefit-card__body">
+                  <h3 class="benefit-card__title">Rep Coaching</h3>
+                  <p class="benefit-card__text">
+                    Know what to prioritize and say next.
+                  </p>
+                </div>
+              </article>
+
+              <article class="benefit-card benefit-card--wide">
+                <div class="benefit-card__media">
+                  <img src="assets/benefits/alert.webp" alt="Alert system highlighting risky and high-intent deals" />
+                </div>
+                <div class="benefit-card__body">
+                  <h3 class="benefit-card__title">Alert System</h3>
+                  <p class="benefit-card__text">
+                    Get alerts when deals show risk or intent.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--stats" aria-labelledby="stats-title">
+        <div class="container stats-section__inner">
+          <h2 id="stats-title" class="section-header__title">
+            The Numbers Speak for Themselves
+          </h2>
+          <div class="stats-row">
+            <div class="stat">
+              <span class="stat__value">34%</span>
+              <span class="stat__label">Increase in win rate</span>
+            </div>
+            <span class="stats-row__divider" aria-hidden="true"></span>
+            <div class="stat">
+              <span class="stat__value">2.3x</span>
+              <span class="stat__label">Faster deal velocity</span>
+            </div>
+            <span class="stats-row__divider" aria-hidden="true"></span>
+            <div class="stat">
+              <span class="stat__value">91%</span>
+              <span class="stat__label">Forecast accuracy</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--testimonial" aria-labelledby="testimonial-title">
+        <div class="testimonial-panel">
+          <div class="testimonial__head">
+            <h2 id="testimonial-title" class="testimonial__title">
+              Trusted by revenue teams who need fewer surprises
+            </h2>
+            <p class="testimonial__subtitle">
+              What sales and RevOps leaders say after replacing guesswork with signal-driven forecasting
+            </p>
+            <div class="testimonial__arrows">
+              <button type="button" class="testimonial__arrow" id="testimonial-prev" aria-label="Previous testimonial">
+                <img src="assets/circle-arrow-left.png" alt="" />
+              </button>
+              <button type="button" class="testimonial__arrow" id="testimonial-next" aria-label="Next testimonial">
+                <img src="assets/circle-arrow-right.png" alt="" />
+              </button>
+            </div>
+          </div>
+          <div class="testimonial__carousel-wrap">
+            <div class="testimonial__track" id="testimonial-track">
+              <article class="testimonial-card">
+                <div class="testimonial-card__body">
+                  <div class="testimonial-card__stars" aria-hidden="true">
+                    <img src="assets/rating-star.png" alt="" />
+                    <img src="assets/rating-star.png" alt="" />
+                    <img src="assets/rating-star.png" alt="" />
+                    <img src="assets/rating-star.png" alt="" />
+                    <img src="assets/rating-star.png" alt="" />
+                  </div>
+                  <blockquote class="testimonial-card__quote">
+                    &ldquo;Before Signalflow, forecast reviews were reactive. Now we see stalled deals and buying signals early enough to do something about them.&rdquo;
+                  </blockquote>
+                  <div class="testimonial-card__author">
+                    <div class="testimonial-card__avatar" aria-hidden="true"></div>
+                    <div class="testimonial-card__info">
+                      <cite class="testimonial-card__name">Marcus Webb</cite>
+                      <span class="testimonial-card__role">VP Sales, Contoso</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="testimonial-card">
+                <div class="testimonial-card__body">
+                  <div class="testimonial-card__stars" aria-hidden="true">
+                    <img src="assets/rating-star.png" alt="" />
+                    <img src="assets/rating-star.png" alt="" />
+                    <img src="assets/rating-star.png" alt="" />
+                    <img src="assets/rating-star.png" alt="" />
+                    <img src="assets/rating-star.png" alt="" />
+                  </div>
+                  <blockquote class="testimonial-card__quote">
+                    &ldquo;The biggest shift was confidence. We can walk into board conversations with numbers backed by real product usage and engagement data.&rdquo;
+                  </blockquote>
+                  <div class="testimonial-card__author">
+                    <div class="testimonial-card__avatar" aria-hidden="true"></div>
+                    <div class="testimonial-card__info">
+                      <cite class="testimonial-card__name">Elena Ruiz</cite>
+                      <span class="testimonial-card__role">CRO, Fabrikam</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="testimonial-card">
+                <div class="testimonial-card__body">
+                  <div class="testimonial-card__stars" aria-hidden="true">
+                    <img src="assets/rating-star.png" alt="" />
+                    <img src="assets/rating-star.png" alt="" />
+                    <img src="assets/rating-star.png" alt="" />
+                    <img src="assets/rating-star.png" alt="" />
+                    <img src="assets/rating-star.png" alt="" />
+                  </div>
+                  <blockquote class="testimonial-card__quote">
+                    &ldquo;Signalflow gave us a much clearer view of pipeline risk. We stopped relying on rep optimism and started seeing which deals were actually moving.&rdquo;
+                  </blockquote>
+                  <div class="testimonial-card__author">
+                    <div class="testimonial-card__avatar" aria-hidden="true"></div>
+                    <div class="testimonial-card__info">
+                      <cite class="testimonial-card__name">Sarah Chen</cite>
+                      <span class="testimonial-card__role">VP Revenue Operations, Northwind</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--how" id="how-it-works" aria-labelledby="how-title">
+        <div class="container">
+          <header class="section-header">
+            <h2 id="how-title" class="section-header__title">
+              Up and Running in 15 Minutes
+            </h2>
+            <p class="section-header__subtitle">
+              Connect your stack, learn from your pipeline, and act on signals faster.
+            </p>
+          </header>
+          <div class="steps-row">
+            <article class="step-card">
+              <div class="step-card__media">
+                <img src="assets/how-it-works/stack.webp" alt="Integrations with Salesforce, HubSpot, and other tools" />
+              </div>
+              <h3 class="step-card__title">Connect Your Stack</h3>
+              <p class="step-card__text">
+                Sync Salesforce, HubSpot, Pendo, Gong, and more.
+              </p>
+            </article>
+            <article class="step-card">
+              <div class="step-card__media">
+                <img src="assets/how-it-works/learn.webp" alt="Pipeline and engagement data analysis" />
+              </div>
+              <h3 class="step-card__title">Let Signalflow Learn</h3>
+              <p class="step-card__text">
+                Turn historical patterns into pipeline intelligence.
+              </p>
+            </article>
+            <article class="step-card">
+              <div class="step-card__media">
+                <img src="assets/how-it-works/starter.webp" alt="Signals delivered to Slack, email, and CRM" />
+              </div>
+              <h3 class="step-card__title">Start Closing Smarter</h3>
+              <p class="step-card__text">
+                Deliver signals to Slack, email, and your CRM.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--cta" aria-labelledby="cta-title">
+        <div class="cta__inner">
+          <div class="cta__media">
+            <img src="assets/cta.webp" alt="Signalflow pipeline intelligence: signals, action items, and deal scoring" />
+          </div>
+          <div class="cta__content">
+            <h2 id="cta-title" class="cta__title">
+              Stop Losing Deals<br />
+              You Should Have Won
+            </h2>
+            <p class="cta__subtitle">
+              Join 200+ teams using Signalflow to hit their number.
+            </p>
+            <div class="cta__actions">
+              <a href="#signup" class="button button--primary button--small">Start Free Trial</a>
+              <a href="#demo" class="button button--secondary button--small">
+                <span>Watch Demo</span>
+                <span class="hero__play-icon" aria-hidden="true">
+                  <img src="assets/play.png" alt="" />
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__inner">
+        <div class="site-footer__row">
+          <div class="site-footer__brand">
+            <a href="#" class="site-footer__logo" aria-label="Signalflow home">
+              <img src="assets/icon.png" alt="" />
+              <span class="site-footer__logo-text">signalflow</span>
+            </a>
+            <p class="site-footer__tagline">Pipeline intelligence for modern revenue teams.</p>
+          </div>
+          <nav class="site-footer__nav" aria-label="Footer">
+            <a href="#product" class="site-footer__link">Product</a>
+            <a href="#integrations" class="site-footer__link">Integrations</a>
+            <a href="#resources" class="site-footer__link">Resources</a>
+            <a href="#security" class="site-footer__link">Security</a>
+            <a href="#privacy" class="site-footer__link">Privacy</a>
+          </nav>
+        </div>
+        <p class="site-footer__copy">© 2026 Signalflow, Inc. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var track = document.getElementById('testimonial-track');
+      var prevBtn = document.getElementById('testimonial-prev');
+      var nextBtn = document.getElementById('testimonial-next');
+      if (!track || !prevBtn || !nextBtn) return;
+      var cards = track.querySelectorAll('.testimonial-card');
+      var gap = 24;
+      var maxIndex = Math.max(0, cards.length - 1);
+      var currentIndex = 0;
+
+      function getStep() {
+        var card = cards[0];
+        return card ? card.offsetWidth + gap : 387;
+      }
+
+      function updateTransform() {
+        track.style.transform = 'translateX(-' + (currentIndex * getStep()) + 'px)';
+        prevBtn.disabled = currentIndex <= 0;
+        nextBtn.disabled = currentIndex >= maxIndex;
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (currentIndex <= 0) return;
+        currentIndex--;
+        updateTransform();
+      });
+      nextBtn.addEventListener('click', function () {
+        if (currentIndex >= maxIndex) return;
+        currentIndex++;
+        updateTransform();
+      });
+      window.addEventListener('resize', updateTransform);
+      updateTransform();
+    })();
+  </script>
+</body>
+</html>
+

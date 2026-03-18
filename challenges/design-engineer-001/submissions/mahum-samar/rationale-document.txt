@@ -1,0 +1,23 @@
+I treated the AI wireframe as a starting point and focused on making it feel more intentional and credible for a B2B SaaS audience.
+
+- The original page was functional, but too generic and visually repetitive.
+- I kept the core structure and message, then improved the hierarchy and overall presentation.
+
+I made the biggest changes in layout, hierarchy, and visual storytelling.
+
+- I redesigned the hero to make the product feel real and easier to understand.
+- I replaced the repeated feature grid with a more curated bento layout.
+- I built a consistent illustration system so the visuals feel like part of one product world.
+- I reorganized social proof using both metrics and testimonials to make proof clearer.
+
+I applied the Signalflow brand more deliberately across the page.
+
+- I kept the palette controlled and used blue mainly for action and emphasis.
+- I let spacing, contrast, and composition do more of the work than decoration.
+- I tightened the copy where needed so sections scan faster and feel more confident.
+
+I also focused on making the design system usable in code.
+
+- I used reusable structure and cleaner styling patterns.
+- I kept spacing and typography more consistent across sections.
+- I aimed for something that feels not just better designed, but ready to ship.
